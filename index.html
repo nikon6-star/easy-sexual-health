@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Sexual Health — Find STI Testing in Bali</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF5; --surface:#FFFFFF; --ink:#26221E; --muted:#6E655B; --border:#EFE4D6;
+  --teal:#0E9384; --teal-soft:#E0F2EF; --teal-deep:#0B6B60;
+  --coral:#F2617A; --coral-soft:#FDE8ED;
+  --sun:#F5A524; --sun-soft:#FDF1DC;
+  --violet:#7A5AF8; --violet-soft:#EEEAFD;
+  --radius:14px; --shadow:0 2px 10px rgba(38,34,30,.07), 0 10px 30px rgba(38,34,30,.05);
+  --font-head:'Outfit',sans-serif; --font-body:'Karla',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;text-wrap:pretty}
+a{color:var(--teal-deep)}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:1100;background:rgba(255,251,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--coral));display:grid;place-items:center;color:#fff;font-size:17px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px;transition:.15s}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--teal-soft);color:var(--teal-deep)}
+
+/* ---------- Intro strip ---------- */
+.intro{max-width:1200px;margin:0 auto;padding:36px 24px 20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.intro h1{font-size:clamp(28px,4vw,42px);font-weight:800;max-width:620px}
+.intro h1 em{font-style:normal;color:var(--teal)}
+.intro p{color:var(--muted);max-width:560px;margin-top:8px}
+.region-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);color:#8A5A00;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid #F1DDB4}
+.region-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+
+/* ---------- Explorer layout ---------- */
+.explorer{max-width:1200px;margin:18px auto 0;padding:0 24px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;color:var(--muted);transition:.15s;min-height:38px}
+.chip:hover{border-color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[data-group="method"].active{background:var(--violet);border-color:var(--violet)}
+.toolbar .sep{width:1px;height:26px;background:var(--border);margin:0 4px}
+.toolbar select{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:14px;color:var(--ink)}
+.view-toggle{margin-left:auto;display:flex;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:3px}
+.view-toggle button{border:0;background:transparent;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted)}
+.view-toggle button.active{background:var(--ink);color:#fff}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;min-height:620px}
+#map{border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);min-height:620px;z-index:1}
+.clinic-list{overflow-y:auto;max-height:620px;display:flex;flex-direction:column;gap:12px;padding-right:4px;scrollbar-width:thin}
+.result-count{font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+
+/* clinic card */
+.clinic-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s, transform .15s}
+.clinic-card:hover{border-color:var(--teal)}
+.clinic-card.selected{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft), var(--shadow)}
+.cc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cc-top h3{font-size:17px;font-weight:700}
+.cc-area{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);background:var(--coral-soft);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.cc-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.cc-meta b{color:var(--ink)}
+.cc-tests{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-deep)}
+.pill.method{background:var(--violet-soft);color:#5636D6}
+.cc-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
+.btn{border:0;border-radius:9px;padding:8px 13px;font-weight:700;font-size:13.5px;min-height:36px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal)}
+.stars-inline{font-size:13.5px;color:var(--sun);font-weight:700;margin-left:auto}
+.stars-inline .n{color:var(--muted);font-weight:500}
+
+/* ---------- Compare view ---------- */
+#compareView{display:none}
+.compare-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table.compare{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+.compare thead th{font-family:var(--font-head);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#FBF6EE;position:sticky;top:0}
+.compare .clinic-name{font-weight:700;font-family:var(--font-head);font-size:15px;white-space:nowrap}
+.compare .clinic-name small{display:block;font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:12.5px}
+.dot-cell{display:flex;gap:6px;align-items:center}
+.avail{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:#fff}
+.avail.yes{background:var(--teal)}
+.avail.no{background:#E4DACC;color:#B4A794}
+.bar-cell{min-width:150px}
+.bar-track{background:#F3EBDF;border-radius:99px;height:10px;position:relative;overflow:hidden}
+.bar-fill{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.bar-fill.price{background:linear-gradient(90deg,var(--coral),#F8899C)}
+.bar-fill.time{background:linear-gradient(90deg,var(--violet),#9B84FA)}
+.bar-label{font-size:12.5px;font-weight:700;margin-top:4px;color:var(--muted)}
+.compare-legend{display:flex;gap:20px;padding:12px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.compare-legend span{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.lg-dot{width:12px;height:12px;border-radius:50%}
+
+/* ---------- Education ---------- */
+.section{max-width:1200px;margin:0 auto;padding:64px 24px 12px}
+.section-head{max-width:640px;margin-bottom:28px}
+.eyebrow{font-family:var(--font-head);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
+.section-head h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-top:6px}
+.section-head p{color:var(--muted);margin-top:10px}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.edu-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.edu-card summary{list-style:none;display:flex;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:16.5px}
+.edu-card summary::-webkit-details-marker{display:none}
+.edu-card summary .tag{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.tag.bacterial{background:var(--teal-soft);color:var(--teal-deep)}
+.tag.viral{background:var(--violet-soft);color:#5636D6}
+.tag.parasitic{background:var(--sun-soft);color:#8A5A00}
+.edu-body{padding:0 20px 20px;color:#4A4239;font-size:14.5px}
+.edu-body dt{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.edu-body dd{margin-top:2px}
+.edu-body .curable{display:inline-block;margin-top:12px;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.curable.yes{background:var(--teal-soft);color:var(--teal-deep)}
+.curable.managed{background:var(--sun-soft);color:#8A5A00}
+
+/* test types */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.test-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border-top:5px solid var(--teal)}
+.test-card:nth-child(2){border-top-color:var(--violet)}
+.test-card:nth-child(3){border-top-color:var(--coral)}
+.test-card:nth-child(4){border-top-color:var(--sun)}
+.test-card h3{font-size:17px}
+.test-card .sub{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.test-card p{margin-top:10px;font-size:14px;color:#4A4239}
+.test-card .fact{margin-top:12px;font-size:13px;font-weight:700;background:#FBF6EE;border-radius:9px;padding:8px 11px}
+
+/* window period chart */
+.window-chart{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:20px}
+.wc-row{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:14px;padding:7px 0}
+.wc-row .wc-name{font-weight:700;font-size:14px}
+.wc-track{background:#F3EBDF;border-radius:99px;height:14px;position:relative}
+.wc-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),#3DB9A9)}
+.wc-fill span{position:absolute;right:-4px;top:-22px;font-size:11.5px;font-weight:800;color:var(--teal-deep);white-space:nowrap;transform:translateX(100%)}
+.wc-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:10px;padding-left:184px}
+.wc-note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(38,34,30,.45);display:none;place-items:center;z-index:2000;padding:20px}
+.modal-backdrop.open{display:grid}
+.modal{background:var(--surface);border-radius:18px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:21px}
+.modal .close{float:right;border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;font-size:16px}
+.review{border-bottom:1px solid var(--border);padding:12px 0}
+.review .r-head{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.review .r-stars{color:var(--sun)}
+.review p{font-size:14px;color:#4A4239;margin-top:4px}
+.review .r-date{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.star-input{display:flex;gap:4px;font-size:28px;margin:10px 0}
+.star-input button{border:0;background:none;color:#E4DACC;transition:.1s;padding:2px}
+.star-input button.lit{color:var(--sun)}
+.modal textarea,.modal input[type=text]{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;margin-top:8px;background:var(--bg)}
+.modal textarea{min-height:80px;resize:vertical}
+.modal .btn-teal{margin-top:12px;width:100%;padding:12px}
+.empty-reviews{color:var(--muted);font-size:14px;padding:14px 0}
+
+/* ---------- Footer / disclaimer ---------- */
+.disclaimer{max-width:1200px;margin:56px auto 0;padding:0 24px}
+.disclaimer-box{background:var(--sun-soft);border:1.5px solid #F1DDB4;border-radius:var(--radius);padding:18px 22px;font-size:13.5px;color:#6b4d10}
+footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* leaflet popup */
+.leaflet-popup-content-wrapper{border-radius:12px;font-family:var(--font-body)}
+.popup-name{font-family:var(--font-head);font-weight:700;font-size:15px}
+.popup-meta{font-size:12.5px;color:#6E655B;margin-top:3px}
+.marker-pin{background:var(--coral);width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);display:grid;place-items:center}
+.marker-pin span{transform:rotate(45deg);color:#fff;font-size:13px;font-weight:800;font-family:var(--font-head)}
+.marker-pin.dim{background:#C9BBA8}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  #map{min-height:420px}
+  .clinic-list{max-height:none}
+  .view-toggle{margin-left:0}
+  .wc-row{grid-template-columns:110px 1fr}
+  .wc-axis{padding-left:124px}
+}
+@media (max-width:640px){
+  .nav{padding:10px 16px;gap:12px;flex-wrap:wrap}
+  .nav-links{margin-left:0;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{white-space:nowrap;padding:7px 12px}
+  .intro{padding:26px 16px 12px}
+  .explorer,.section,.disclaimer{padding-left:16px;padding-right:16px}
+  /* filter chips: one horizontally-scrollable row instead of a tall wrap */
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
+  .toolbar::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;flex:0 0 auto}
+  .toolbar select{flex:0 0 auto}
+  .view-toggle{position:sticky;right:0;flex:0 0 auto;box-shadow:-10px 0 12px -8px rgba(38,34,30,.15)}
+  #map{min-height:340px}
+  .modal{padding:20px;border-radius:14px}
+  .cc-actions{flex-wrap:wrap}
+  .stars-inline{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#"><span class="logo-mark">+</span>easy sexual health</a>
+    <div class="nav-links">
+      <a href="#find">Find a clinic</a>
+      <a href="#compare-anchor">Compare</a>
+      <a href="#learn">Learn</a>
+      <a href="#tests">Test types</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <div>
+    <h1>Getting tested should be <em>easy</em>, not awkward.</h1>
+    <p>Find nearby clinics for STI &amp; STD testing, compare tests, turnaround times and prices, and learn what each test actually checks for — judgment-free.</p>
+  </div>
+  <span class="region-badge"><span class="dot"></span>Now mapping: Bali, Indonesia</span>
+</section>
+
+<main class="explorer" id="find">
+  <div class="toolbar" role="group" aria-label="Filters">
+    <button class="chip active" data-group="test" data-val="all">All tests</button>
+    <button class="chip" data-group="test" data-val="hiv">HIV</button>
+    <button class="chip" data-group="test" data-val="chlamydia">Chlamydia</button>
+    <button class="chip" data-group="test" data-val="gonorrhea">Gonorrhea</button>
+    <button class="chip" data-group="test" data-val="syphilis">Syphilis</button>
+    <button class="chip" data-group="test" data-val="herpes">Herpes</button>
+    <button class="chip" data-group="test" data-val="hepatitis">Hepatitis B/C</button>
+    <span class="sep"></span>
+    <button class="chip" data-group="method" data-val="PCR">PCR / NAAT</button>
+    <button class="chip" data-group="method" data-val="Rapid">Rapid</button>
+    <span class="sep"></span>
+    <select id="sortSel" aria-label="Sort clinics">
+      <option value="name">Sort: A–Z</option>
+      <option value="price">Sort: Price (low → high)</option>
+      <option value="time">Sort: Fastest results</option>
+      <option value="rating">Sort: Rating</option>
+    </select>
+    <div class="view-toggle" id="compare-anchor">
+      <button id="mapViewBtn" class="active">Map view</button>
+      <button id="compareViewBtn">Compare view</button>
+    </div>
+  </div>
+
+  <div id="mapView">
+    <div class="split">
+      <div id="map" role="application" aria-label="Map of clinics in Bali"></div>
+      <div>
+        <div class="result-count" id="resultCount"></div>
+        <div class="clinic-list" id="clinicList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="compareView">
+    <div class="compare-wrap">
+      <table class="compare" id="compareTable"></table>
+      <div class="compare-legend">
+        <span><span class="lg-dot" style="background:var(--teal)"></span>Test available</span>
+        <span><span class="lg-dot" style="background:#E4DACC"></span>Not offered / unknown</span>
+        <span><span class="lg-dot" style="background:var(--coral)"></span>Price for full STI panel</span>
+        <span><span class="lg-dot" style="background:var(--violet)"></span>Typical time to results</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="section" id="learn">
+  <div class="section-head">
+    <div class="eyebrow">Know what you're testing for</div>
+    <h2>The common infections, in plain language</h2>
+    <p>Most STIs are treatable and many are completely curable — the main thing is knowing. Tap any card to expand.</p>
+  </div>
+  <div class="edu-grid" id="eduGrid"></div>
+</section>
+
+<section class="section" id="tests">
+  <div class="section-head">
+    <div class="eyebrow">Decode the lab menu</div>
+    <h2>Test types, explained</h2>
+    <p>Clinics list tests by method, not by infection — here's what each method means and when it's the right choice.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <h3>PCR / NAAT</h3>
+      <div class="sub">Molecular · gold standard</div>
+      <p>Detects the genetic material of the pathogen itself. Extremely sensitive — can catch infections earlier and at lower levels than other methods. Standard of care for chlamydia &amp; gonorrhea.</p>
+      <div class="fact">Best for: chlamydia, gonorrhea, early HIV (RNA), herpes sores</div>
+    </div>
+    <div class="test-card">
+      <h3>Rapid / Point-of-care</h3>
+      <div class="sub">Results in 15–30 min</div>
+      <p>A finger-prick or swab tested on the spot. Great for HIV and syphilis screening when you want an answer today. Positive results should be confirmed with a lab test.</p>
+      <div class="fact">Best for: HIV screening, syphilis screening, same-day answers</div>
+    </div>
+    <div class="test-card">
+      <h3>Antibody / Serology</h3>
+      <div class="sub">Blood test · lab-based</div>
+      <p>Looks for your immune response to an infection rather than the pathogen itself. Very reliable after the window period, but can miss very recent exposures.</p>
+      <div class="fact">Best for: HIV, syphilis, hepatitis B/C, herpes (type-specific IgG)</div>
+    </div>
+    <div class="test-card">
+      <h3>Antigen &amp; combo tests</h3>
+      <div class="sub">e.g. HIV 4th-generation</div>
+      <p>Detects proteins from the pathogen plus your antibodies in one test. The 4th-gen HIV Ag/Ab combo shortens the window period to about 18–45 days.</p>
+      <div class="fact">Best for: HIV testing 2+ weeks after a possible exposure</div>
+    </div>
+  </div>
+
+  <div class="window-chart" aria-label="Window periods before tests become reliable">
+    <h3 style="font-size:18px">⏱ Window periods — when a test becomes reliable</h3>
+    <p style="font-size:13.5px;color:var(--muted);margin:4px 0 22px">Days after exposure before a negative result is meaningful. Testing too early can miss an infection — if in doubt, test now <em>and</em> retest after the window.</p>
+    <div id="windowRows"></div>
+    <div class="wc-axis"><span>0 days</span><span>30</span><span>60</span><span>90 days</span></div>
+    <p class="wc-note">Ranges are typical guidance (CDC / WHO); your clinician may advise differently based on the test used.</p>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <div class="disclaimer-box">
+    <b>⚠️ Sample data while we build.</b> Clinic test menus, prices and turnaround times shown here are indicative drafts being verified clinic-by-clinic — always confirm directly with the clinic before visiting. This site is educational and doesn't replace medical advice. If you have symptoms or a known exposure, see a clinician promptly.
+  </div>
+</div>
+
+<footer>
+  <b style="font-family:var(--font-head)">easy sexual health</b> · starting in Bali, Indonesia · more regions soon<br>
+  Made with care. Your searches and reviews stay on your device.
+</footer>
+
+<!-- Review modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="Close">✕</button>
+    <h3 id="modalTitle"></h3>
+    <p style="color:var(--muted);font-size:13.5px" id="modalSub"></p>
+    <div id="reviewList"></div>
+    <h4 style="margin-top:18px;font-size:15px">Leave a review</h4>
+    <p style="font-size:12.5px;color:var(--muted)">Anonymous · stored only in your browser for now</p>
+    <div class="star-input" id="starInput" role="radiogroup" aria-label="Rating">
+      <button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button>
+    </div>
+    <input type="text" id="reviewName" placeholder="Name or initials (optional)">
+    <textarea id="reviewText" placeholder="How was the experience? Wait time, staff, privacy, price…"></textarea>
+    <button class="btn btn-teal" id="submitReview">Post review</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* ============ DATA ============ */
+/* Coordinates geocoded from OpenStreetMap. Test menus/prices/turnaround = indicative drafts pending verification. */
+const CLINICS = [
+  {id:"bimc", name:"BIMC Hospital Kuta", area:"Kuta", lat:-8.7215089, lon:115.1844306,
+   desc:"International-standard hospital popular with travellers; 24/7, English-speaking.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody","Antigen"], panelPriceIDR:2500000, resultHours:48,
+   priceNote:"Full panel est. Rp 2.0–3.0M", timeNote:"Rapid same-day; PCR 1–2 days"},
+  {id:"siloam", name:"Siloam Hospital Denpasar", area:"Kuta", lat:-8.7151795, lon:115.1849463,
+   desc:"Large private hospital group with on-site laboratory; walk-in lab services.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Antibody","Antigen"], panelPriceIDR:2200000, resultHours:48,
+   priceNote:"Full panel est. Rp 1.8–2.6M", timeNote:"Most results 1–2 days"},
+  {id:"kasihibu", name:"Kasih Ibu Hospital", area:"Denpasar", lat:-8.6777121, lon:115.2051919,
+   desc:"Established local private hospital in central Denpasar; lab open daily.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:1800000, resultHours:72,
+   priceNote:"Full panel est. Rp 1.5–2.1M", timeNote:"Rapid same-day; lab 2–3 days"},
+  {id:"prodia", name:"Prodia Lab Sanur", area:"Sanur", lat:-8.681894, lon:115.253674,
+   desc:"Indonesia's largest lab chain — test-only (no consult), often the cheapest per test.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Antibody","Antigen"], panelPriceIDR:1500000, resultHours:36,
+   priceNote:"Full panel est. Rp 1.2–1.8M", timeNote:"Many results next morning"},
+  {id:"hydro", name:"Hydro Medical Canggu", area:"Canggu", lat:-8.6436268, lon:115.1421864,
+   desc:"Traveller-focused clinic on Batu Bolong; discreet STI screening, home visits available.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
+   methods:["PCR","Rapid"], panelPriceIDR:1900000, resultHours:24,
+   priceNote:"Full panel est. Rp 1.6–2.2M", timeNote:"Rapid 20 min; PCR ~24h"},
+  {id:"kerti", name:"Yayasan Kerti Praja", area:"Denpasar", lat:-8.7063431, lon:115.2198481,
+   desc:"Non-profit sexual-health foundation; low-cost & free HIV/syphilis testing and counselling.",
+   tests:{hiv:true, chlamydia:false, gonorrhea:false, syphilis:true, herpes:false, hepatitis:true},
+   methods:["Rapid","Antibody"], panelPriceIDR:300000, resultHours:2,
+   priceNote:"Free–Rp 300k (subsidised)", timeNote:"Rapid results same visit"},
+  {id:"ubudcare", name:"Ubud Care Clinic", area:"Ubud", lat:-8.5239427, lon:115.2693568,
+   desc:"24-hour clinic serving the Ubud area; English-speaking doctors, lab send-out for PCR.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:2100000, resultHours:60,
+   priceNote:"Full panel est. Rp 1.8–2.4M", timeNote:"Rapid same-day; PCR 2–3 days"},
+  {id:"balipeduli", name:"Bali Peduli Clinic", area:"Seminyak", lat:-8.6912, lon:115.1682, approx:true,
+   desc:"Community NGO clinic specialising in HIV & STI testing; friendly, LGBTQ+ welcoming, low cost.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:900000, resultHours:24,
+   priceNote:"Est. Rp 0.5–1.2M (sliding)", timeNote:"Rapid same visit; PCR ~1 day"}
+];
+
+const TEST_LABELS = {hiv:"HIV", chlamydia:"Chlamydia", gonorrhea:"Gonorrhea", syphilis:"Syphilis", herpes:"Herpes", hepatitis:"Hep B/C"};
+
+const EDU = [
+ {name:"Chlamydia", type:"bacterial", cure:"yes",
+  what:"The most common bacterial STI worldwide. Often has zero symptoms — most people who have it don't know.",
+  symptoms:"Usually none. Sometimes discharge, burning when peeing, pelvic pain.",
+  test:"Urine sample or swab, tested by PCR/NAAT.",
+  treat:"A short course of antibiotics fully cures it."},
+ {name:"Gonorrhea", type:"bacterial", cure:"yes",
+  what:"Bacterial infection of the genitals, throat or rectum. Rising antibiotic resistance makes testing (not guessing) important.",
+  symptoms:"Discharge, burning, sore throat — or nothing at all.",
+  test:"Urine or swab by PCR/NAAT, usually bundled with chlamydia.",
+  treat:"Curable with the right antibiotic injection + follow-up."},
+ {name:"Syphilis", type:"bacterial", cure:"yes",
+  what:"A staged infection: a painless sore first, then rash, then long silent periods. Easy to miss, easy to cure early.",
+  symptoms:"Painless sore (chancre), later a rash on palms/soles.",
+  test:"Blood test (rapid or lab serology).",
+  treat:"Penicillin injection cures it — earlier is better."},
+ {name:"HIV", type:"viral", cure:"managed",
+  what:"Attacks the immune system. Modern treatment means people with HIV live full lives and can't pass it on once undetectable (U=U).",
+  symptoms:"Flu-like illness 2–4 weeks after exposure, then often years with none.",
+  test:"Rapid finger-prick (20 min) or 4th-gen lab blood test.",
+  treat:"Daily medication → undetectable = untransmittable. PrEP prevents it."},
+ {name:"Herpes (HSV-1/2)", type:"viral", cure:"managed",
+  what:"Extremely common virus causing occasional blisters. Manageable, and many carriers never have an outbreak.",
+  symptoms:"Painful blisters/ulcers that come and go; often mild or unnoticed.",
+  test:"PCR swab of a sore (best), or type-specific IgG blood test.",
+  treat:"Antivirals shorten outbreaks and cut transmission."},
+ {name:"HPV", type:"viral", cure:"managed",
+  what:"The most common STI of all — most sexually active people get it at some point. Usually clears on its own; some types cause warts or cancers.",
+  symptoms:"Usually none. Some types cause genital warts.",
+  test:"Cervical screening (Pap/HPV test); no routine test for other sites.",
+  treat:"Vaccination (Gardasil) prevents the high-risk types. Highly recommended."},
+ {name:"Hepatitis B", type:"viral", cure:"managed",
+  what:"A liver infection spread sexually and by blood. A safe, effective vaccine exists — worth checking your status.",
+  symptoms:"Fatigue, nausea, jaundice — or none.",
+  test:"Blood test (antigen/antibody panel).",
+  treat:"Vaccine-preventable; chronic cases managed with antivirals."},
+ {name:"Trichomoniasis", type:"parasitic", cure:"yes",
+  what:"A common parasitic infection that's easily cured but rarely talked about.",
+  symptoms:"Itching, discharge, discomfort — often none in men.",
+  test:"Swab or urine by NAAT/microscopy.",
+  treat:"Single-dose antibiotic cures it."}
+];
+
+const WINDOWS = [
+ {name:"HIV (4th-gen combo)", days:45, label:"18–45 days"},
+ {name:"HIV (RNA/PCR)", days:14, label:"10–14 days"},
+ {name:"Chlamydia (NAAT)", days:14, label:"~2 weeks"},
+ {name:"Gonorrhea (NAAT)", days:14, label:"~2 weeks"},
+ {name:"Syphilis (blood)", days:42, label:"3–6 weeks"},
+ {name:"Hepatitis B", days:60, label:"~9 weeks"},
+ {name:"Herpes (IgG blood)", days:90, label:"12–16 weeks"}
+];
+
+/* ============ STATE ============ */
+let activeTest="all", activeMethods=new Set(), sortBy="name", selectedId=null;
+const markers={};
+
+/* ============ REVIEWS (localStorage) ============ */
+const RKEY="esh_reviews_v1";
+const loadReviews=()=>JSON.parse(localStorage.getItem(RKEY)||"{}");
+const saveReviews=r=>localStorage.setItem(RKEY,JSON.stringify(r));
+function ratingFor(id){
+  const rs=(loadReviews()[id]||[]);
+  if(!rs.length) return null;
+  return {avg:(rs.reduce((a,r)=>a+r.stars,0)/rs.length), n:rs.length};
+}
+
+/* ============ MAP ============ */
+const map=L.map('map',{scrollWheelZoom:true}).setView([-8.65,115.19],11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', maxZoom:19
+}).addTo(map);
+
+function makeIcon(num,dim){
+  return L.divIcon({className:'', html:`<div class="marker-pin${dim?' dim':''}"><span>${num}</span></div>`, iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26]});
+}
+
+/* ============ FILTER + RENDER ============ */
+function fmtIDR(n){ return "Rp " + (n/1000000).toFixed(1).replace(/\.0$/,"") + "M"; }
+function fmtHours(h){ return h<=4 ? "Same visit" : h<24 ? "Same day" : (h/24)+" day"+(h>=48?"s":""); }
+
+function filtered(){
+  let list=CLINICS.filter(c=>{
+    if(activeTest!=="all" && !c.tests[activeTest]) return false;
+    for(const m of activeMethods) if(!c.methods.includes(m)) return false;
+    return true;
+  });
+  const key={price:c=>c.panelPriceIDR, time:c=>c.resultHours, rating:c=>-(ratingFor(c.id)?.avg??0), name:c=>c.name};
+  list.sort((a,b)=>{const ka=key[sortBy](a),kb=key[sortBy](b); return ka<kb?-1:ka>kb?1:0;});
+  return list;
+}
+
+function render(){
+  const list=filtered();
+  const el=document.getElementById('clinicList');
+  document.getElementById('resultCount').textContent=`${list.length} clinic${list.length!==1?"s":""} shown · ${CLINICS.length} mapped in Bali`;
+  el.innerHTML=list.map((c,i)=>{
+    const r=ratingFor(c.id);
+    return `<article class="clinic-card ${selectedId===c.id?'selected':''}" data-id="${c.id}" tabindex="0">
+      <div class="cc-top"><h3>${i+1}. ${c.name}</h3><span class="cc-area">${c.area}</span></div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:5px">${c.desc}</p>
+      <div class="cc-meta">
+        <span>💰 <b>${c.priceNote}</b></span>
+        <span>⏱ <b>${c.timeNote}</b></span>
+      </div>
+      <div class="cc-tests">
+        ${Object.keys(c.tests).filter(t=>c.tests[t]).map(t=>`<span class="pill">${TEST_LABELS[t]}</span>`).join("")}
+        ${c.methods.map(m=>`<span class="pill method">${m}</span>`).join("")}
+      </div>
+      <div class="cc-actions">
+        <button class="btn btn-teal" data-act="review" data-id="${c.id}">Reviews${r?` (${r.n})`:""}</button>
+        <a class="btn btn-ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">Directions ↗</a>
+        <span class="stars-inline">${r?`★ ${r.avg.toFixed(1)} <span class="n">(${r.n})</span>`:`<span class="n">No reviews yet</span>`}</span>
+      </div>
+    </article>`;
+  }).join("");
+
+  // markers
+  Object.values(markers).forEach(m=>map.removeLayer(m));
+  const shownIds=new Set(list.map(c=>c.id));
+  CLINICS.forEach(c=>{
+    const idx=list.findIndex(x=>x.id===c.id);
+    if(!shownIds.has(c.id)) return;
+    const mk=L.marker([c.lat,c.lon],{icon:makeIcon(idx+1,false)}).addTo(map)
+      .bindPopup(`<div class="popup-name">${c.name}</div><div class="popup-meta">${c.priceNote} · ${c.timeNote}</div>`);
+    mk.on('click',()=>selectClinic(c.id,false));
+    markers[c.id]=mk;
+  });
+  renderCompare(list);
+}
+
+function selectClinic(id,pan=true){
+  selectedId=id;
+  document.querySelectorAll('.clinic-card').forEach(x=>x.classList.toggle('selected',x.dataset.id===id));
+  const c=CLINICS.find(x=>x.id===id);
+  if(pan){ map.flyTo([c.lat,c.lon],14,{duration:.6}); markers[id]?.openPopup(); }
+  const card=document.querySelector(`.clinic-card[data-id="${id}"]`);
+  card?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* ============ COMPARE TABLE ============ */
+function renderCompare(list){
+  const maxPrice=Math.max(...CLINICS.map(c=>c.panelPriceIDR));
+  const maxTime=Math.max(...CLINICS.map(c=>c.resultHours));
+  const tests=Object.keys(TEST_LABELS);
+  const t=document.getElementById('compareTable');
+  t.innerHTML=`<thead><tr><th>Clinic</th>${tests.map(x=>`<th>${TEST_LABELS[x]}</th>`).join("")}<th>Methods</th><th>Panel price</th><th>Results in</th><th>Rating</th></tr></thead><tbody>`+
+    list.map(c=>{
+      const r=ratingFor(c.id);
+      return `<tr>
+        <td class="clinic-name">${c.name}<small>${c.area}</small></td>
+        ${tests.map(x=>`<td><span class="avail ${c.tests[x]?'yes':'no'}">${c.tests[x]?'✓':'–'}</span></td>`).join("")}
+        <td>${c.methods.map(m=>`<span class="pill method">${m}</span>`).join(" ")}</td>
+        <td class="bar-cell"><div class="bar-track"><div class="bar-fill price" style="width:${Math.round(c.panelPriceIDR/maxPrice*100)}%"></div></div><div class="bar-label">${fmtIDR(c.panelPriceIDR)} est.</div></td>
+        <td class="bar-cell"><div class="bar-track"><div class="bar-fill time" style="width:${Math.round(c.resultHours/maxTime*100)}%"></div></div><div class="bar-label">${fmtHours(c.resultHours)}</div></td>
+        <td>${r?`★ ${r.avg.toFixed(1)} <span style="color:var(--muted)">(${r.n})</span>`:'<span style="color:var(--muted)">—</span>'}</td>
+      </tr>`;
+    }).join("")+`</tbody>`;
+}
+
+/* ============ EDUCATION ============ */
+document.getElementById('eduGrid').innerHTML=EDU.map(e=>`
+  <details class="edu-card">
+    <summary>${e.name}<span class="tag ${e.type}">${e.type}</span></summary>
+    <div class="edu-body">
+      <p>${e.what}</p>
+      <dl>
+        <dt>Symptoms</dt><dd>${e.symptoms}</dd>
+        <dt>How it's tested</dt><dd>${e.test}</dd>
+        <dt>Treatment</dt><dd>${e.treat}</dd>
+      </dl>
+      <span class="curable ${e.cure==='yes'?'yes':'managed'}">${e.cure==='yes'?'✓ Completely curable':'◐ Very manageable'}</span>
+    </div>
+  </details>`).join("");
+
+document.getElementById('windowRows').innerHTML=WINDOWS.map(w=>`
+  <div class="wc-row"><div class="wc-name">${w.name}</div>
+    <div class="wc-track"><div class="wc-fill" style="width:${Math.min(100,w.days/90*100)}%"><span>${w.label}</span></div></div>
+  </div>`).join("");
+
+/* ============ EVENTS ============ */
+document.querySelector('.toolbar').addEventListener('click',e=>{
+  const chip=e.target.closest('.chip'); if(!chip) return;
+  if(chip.dataset.group==='test'){
+    document.querySelectorAll('.chip[data-group="test"]').forEach(x=>x.classList.remove('active'));
+    chip.classList.add('active'); activeTest=chip.dataset.val;
+  } else {
+    chip.classList.toggle('active');
+    chip.classList.contains('active')?activeMethods.add(chip.dataset.val):activeMethods.delete(chip.dataset.val);
+  }
+  render();
+});
+document.getElementById('sortSel').addEventListener('change',e=>{sortBy=e.target.value;render();});
+
+document.getElementById('clinicList').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-act="review"]');
+  if(btn){ openModal(btn.dataset.id); e.stopPropagation(); return; }
+  if(e.target.closest('a')) return;
+  const card=e.target.closest('.clinic-card');
+  if(card) selectClinic(card.dataset.id);
+});
+document.getElementById('clinicList').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ const card=e.target.closest('.clinic-card'); if(card) selectClinic(card.dataset.id); }
+});
+
+const mapViewBtn=document.getElementById('mapViewBtn'), compareViewBtn=document.getElementById('compareViewBtn');
+function setView(mode){
+  document.getElementById('mapView').style.display = mode==='map'?'block':'none';
+  document.getElementById('compareView').style.display = mode==='compare'?'block':'none';
+  mapViewBtn.classList.toggle('active',mode==='map');
+  compareViewBtn.classList.toggle('active',mode==='compare');
+  if(mode==='map') setTimeout(()=>map.invalidateSize(),50);
+}
+mapViewBtn.onclick=()=>setView('map');
+compareViewBtn.onclick=()=>setView('compare');
+
+/* ---- modal ---- */
+let modalClinic=null, chosenStars=0;
+function openModal(id){
+  modalClinic=id; chosenStars=0;
+  const c=CLINICS.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent=c.name;
+  document.getElementById('modalSub').textContent=`${c.area}, Bali`;
+  document.getElementById('reviewName').value=''; document.getElementById('reviewText').value='';
+  paintStars(); renderReviewList();
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('open'); }
+document.getElementById('modalClose').onclick=closeModal;
+document.getElementById('modalBackdrop').addEventListener('click',e=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+function paintStars(){
+  document.querySelectorAll('#starInput button').forEach(b=>b.classList.toggle('lit',+b.dataset.v<=chosenStars));
+}
+document.getElementById('starInput').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; chosenStars=+b.dataset.v; paintStars();
+});
+function renderReviewList(){
+  const rs=loadReviews()[modalClinic]||[];
+  document.getElementById('reviewList').innerHTML = rs.length
+    ? rs.slice().reverse().map(r=>`<div class="review">
+        <div class="r-head"><span class="r-stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span><span>${r.name||"Anonymous"}</span><span class="r-date">${r.date}</span></div>
+        ${r.text?`<p>${r.text.replace(/</g,"&lt;")}</p>`:""}
+      </div>`).join("")
+    : `<div class="empty-reviews">No reviews yet — be the first to share your experience.</div>`;
+}
+document.getElementById('submitReview').onclick=()=>{
+  if(!chosenStars){ alert("Please choose a star rating."); return; }
+  const all=loadReviews();
+  (all[modalClinic]=all[modalClinic]||[]).push({
+    stars:chosenStars,
+    name:document.getElementById('reviewName').value.trim().slice(0,40),
+    text:document.getElementById('reviewText').value.trim().slice(0,600),
+    date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+  });
+  saveReviews(all); closeModal(); render();
+};
+
+/* init */
+render();
+</script>
+</body>
+</html>
