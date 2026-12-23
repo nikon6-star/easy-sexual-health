@@ -225,6 +225,42 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 .marker-pin span{transform:rotate(45deg);color:#fff;font-size:13px;font-weight:800;font-family:var(--font-head)}
 .marker-pin.dim{background:#C9BBA8}
 
+/* ---------- Home service ---------- */
+.cc-status.home,.pill.home{background:var(--violet-soft);color:#5636D6}
+.cc-home{margin-top:10px;background:var(--violet-soft);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.cc-home b{font-family:var(--font-head);font-size:14.5px;color:#3F28A8}
+.cc-home p{color:#4A4239;margin:4px 0 10px}
+.cc-home .btn{text-decoration:none;display:inline-flex;align-items:center}
+.cc-home-more{font-size:12.5px;margin-left:10px;white-space:nowrap}
+.chip[data-val="home"].active{background:var(--violet);border-color:var(--violet);box-shadow:0 4px 10px rgba(122,90,248,.25)}
+.home-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--violet-soft);border:1.5px solid #D9D0FB;border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.home-cta b{font-family:var(--font-head)}
+.home-cta button{margin-left:auto;background:var(--violet);color:#fff}
+
+/* ---------- Prices view ---------- */
+#priceView{display:none}
+.pv-sub{font-size:14px;color:var(--muted);margin-top:6px;max-width:760px}
+.pv-picks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.pv-pick{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted);min-height:38px}
+.pv-pick::before{content:"+ "}
+.pv-pick.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pv-pick.on::before{content:"✓ "}
+.pv-row{display:grid;grid-template-columns:230px 1fr;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--border)}
+.pv-row .pv-name{font-family:var(--font-head);font-weight:700;font-size:15.5px}
+.pv-row .pv-name small{display:block;font-family:var(--font-body);font-weight:500;font-size:12.5px;color:var(--muted)}
+.pv-bar{display:flex;align-items:center;gap:12px}
+.pv-bar .bar-track{flex:1;height:12px}
+.pv-total{font-family:var(--font-head);font-weight:800;font-size:17px;white-space:nowrap;min-width:108px;text-align:right}
+.pv-how{grid-column:2;font-size:13px;color:var(--muted)}
+.pv-how b{color:#4A4239}
+.pv-best{display:inline-block;margin-left:8px;font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal-deep);border-radius:6px;padding:2px 7px;vertical-align:middle}
+.pv-row.na .pv-total{color:var(--muted);font-size:14px;font-weight:700}
+.pv-fine{font-size:12.5px;color:var(--muted);margin-top:12px;max-width:900px}
+#priceTable td{white-space:nowrap}
+#priceTable td.low{color:var(--teal-deep);font-weight:800;background:var(--teal-soft)}
+#priceTable td.dim{color:#B4A794}
+#priceTable td small{display:block;color:var(--muted);font-weight:500;font-size:12px;white-space:normal;max-width:210px}
+
 /* ---------- Symptom timeline ---------- */
 .sx-row{display:grid;grid-template-columns:190px 1fr 120px;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dashed var(--border)}
 .sx-row:last-of-type{border-bottom:0}
@@ -365,6 +401,9 @@ footer b{color:#fff}
   .steps{grid-template-columns:1fr}
   .cta{flex:1 1 auto;justify-content:center}
   .panel{padding:18px}
+  .pv-row{grid-template-columns:1fr}
+  .pv-how{grid-column:1}
+  .view-toggle button{padding:7px 12px}
   .t-row{flex-wrap:wrap}
   .t-row .t-name{min-width:0}
   .t-row .t-status{margin-left:36px;width:100%;text-align:left}
@@ -390,6 +429,7 @@ footer b{color:#fff}
     <div class="nav-links">
       <a class="m-only" href="#find">Find a clinic</a>
       <a href="#compare-anchor">Compare</a>
+      <a href="#prices">Prices</a>
       <a href="#when">When to test</a>
       <a href="#expect">What to expect</a>
       <a href="#learn">Learn</a>
@@ -423,6 +463,10 @@ footer b{color:#fff}
 </div>
 
 <main class="explorer" id="find">
+  <div class="home-cta" id="homeCta">
+    <span><b>🏠 Rather not go to a clinic?</b> Some clinics will send a doctor or nurse to your home, villa or hotel.</span>
+    <button class="btn" id="homeCtaBtn" type="button">Show home-service clinics</button>
+  </div>
   <div class="toolbar" role="group" aria-label="Filters">
     <button class="chip active" data-group="test" data-val="all">All tests</button>
     <button class="chip" data-group="test" data-val="hiv">HIV</button>
@@ -435,6 +479,7 @@ footer b{color:#fff}
     <button class="chip" data-group="method" data-val="PCR">PCR / NAAT</button>
     <button class="chip" data-group="method" data-val="Rapid">Rapid</button>
     <span class="sep"></span>
+    <button class="chip" data-group="svc" data-val="home">🏠 Home service</button>
     <button class="chip" data-group="svc" data-val="PEP">PEP</button>
     <button class="chip" data-group="svc" data-val="PrEP">PrEP</button>
     <span class="sep"></span>
@@ -448,6 +493,7 @@ footer b{color:#fff}
     <div class="view-toggle" id="compare-anchor">
       <button id="mapViewBtn" class="active">Map view</button>
       <button id="compareViewBtn">Compare view</button>
+      <button id="priceViewBtn">Prices</button>
     </div>
   </div>
 
@@ -472,6 +518,24 @@ footer b{color:#fff}
         <span><span class="lg-dot" style="background:var(--violet)"></span>Typical time to results</span>
       </div>
     </div>
+  </div>
+
+  <div id="priceView">
+    <div class="panel">
+      <h3>What would it cost me?</h3>
+      <p class="pv-sub">Tick the tests you want. Each clinic's total uses its published visitor prices, picks the cheapest mix of single tests and packages, and adds any visit fee.</p>
+      <div class="pv-picks" id="pricePicks" role="group" aria-label="Tests to price"></div>
+      <div id="priceRank"></div>
+    </div>
+    <div class="compare-wrap" style="margin-top:18px">
+      <table class="compare" id="priceTable"></table>
+      <div class="compare-legend">
+        <span><span class="lg-dot" style="background:var(--teal)"></span>Lowest published price for that test</span>
+        <span>“pkg” = only sold inside a package</span>
+        <span>— = no price published</span>
+      </div>
+    </div>
+    <p class="pv-fine">Prices in Indonesian rupiah, as published by each clinic or the source linked on its listing (checked Dec 2026). They are what a visitor pays unless noted; residents and Indonesian citizens often pay less, and some clinics are free for Indonesians. Tests differ in type between clinics (for example a rapid test versus a lab test), so the cheapest isn't always like-for-like. Confirm with the clinic before you go.</p>
   </div>
 </main>
 
@@ -654,7 +718,8 @@ const CLINICS = [
    tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:null, hepatitis:true},
    methods:["Antibody"], panelPriceIDR:1999000, resultHours:null,
    priceNote:"STD Screening package Rp 2.0M incl. consult", timeNote:"Result time not published",
-   services:["Hep A/B vaccine","Home / villa visits"],
+   services:["Hep A/B vaccine"],
+   home:{note:"Doctor or nurse visits to your home, villa or hotel from Kuta, booked ahead, including lab sampling. Call-out from Rp 675k (nurse) or Rp 1.49M (doctor + nurse), tests extra. Ask whether the STD package can be done at home.", url:"https://bimcbali.com/home-care"},
    hours:"Hospital 24/7 · check-up unit daily 08:00–18:00", phone:"+62 361 761 263", wa:"6281139608500",
    site:"https://bimcbali.com", source:"https://www.bimcbali.com/packages/std-screening", status:"verified",
    note:"Urine test for chlamydia & gonorrhea, blood for the rest. Herpes test not listed. By appointment."},
@@ -672,7 +737,8 @@ const CLINICS = [
    tests:{hiv:null, chlamydia:null, gonorrhea:true, syphilis:null, herpes:null, hepatitis:true},
    methods:["Microscopy"], panelPriceIDR:null, resultHours:null,
    priceNote:"No STI prices published", timeNote:"Result time not published",
-   services:["Home lab collection","STI specialists"],
+   services:["STI specialists"],
+   home:{note:"“Home Clinic” service: nurse or doctor visits and home collection of blood, urine and swab samples. Ask which STI tests they can run.", url:"https://ads.kih.co.id/homeclinic", wa:"628113550303"},
    hours:"Open 24 hours", phone:"+62 361 300 3030", wa:"628113983030",
    site:"https://kih.co.id/", source:"https://kih.co.id/facilities/laboratory", status:"partial",
    note:"Lab page lists hepatitis B/C screening, HPV DNA, and microscopy for gonorrhea and trichomonas only."},
@@ -682,6 +748,7 @@ const CLINICS = [
    methods:["Antibody"], panelPriceIDR:1852000, resultHours:null,
    priceNote:"HIV + syphilis + hep B ≈ Rp 1.85M", timeNote:"Result time not published",
    services:["HPV vaccine","Hep B vaccine"],
+   home:{note:"Prodia offers home blood draws for a service charge, booked through its call centre or app. Coverage in Bali isn't confirmed — ask first.", url:"https://prodia.co.id/id/home-service"},
    hours:"Opens 06:00 · closing time varies by source", phone:"1500 830", wa:"628551500830",
    site:"https://prodia.co.id/", source:"https://www.alodokter.com/cari-rumah-sakit/laboratorium-klinik-prodia-denpasar", status:"partial",
    note:"Prices are from a third-party listing with no date: HIV Rp 875k, syphilis screen Rp 671k, hep B Rp 306k. Phone and WhatsApp are the national call centre."},
@@ -690,7 +757,8 @@ const CLINICS = [
    tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
    methods:["PCR","Rapid","Antibody"], panelPriceIDR:4888000, resultHours:48,
    priceNote:"Full PCR panel Rp 4.9M visitors · Rp 2.9M KITAS", timeNote:"Results in 24–48 hours",
-   services:["Home / villa visits","HPV & hep B vaccines"],
+   services:["HPV & hep B vaccines"],
+   home:{note:"Doctor home and villa visits across Canggu, Seminyak, Kuta, Legian and Kerobokan. Ask whether STI samples can be taken at home.", url:"https://www.hydromedicalbali.com/home-visit-doctor-bali/"},
    hours:"Open 24/7",
    site:"https://www.hydromedicalbali.com/", source:"https://www.hydromedicalbali.com/std-test-bali/", status:"partial",
    note:"Cheaper tiers: rapid HIV only from Rp 0.8M (KITAS) / 1.04M; HIV + syphilis + herpes + hep B Rp 1.6M / 2.1M. Hepatitis B only, no hep C. Clinic's site was down when checked, so these come from search-engine copies of its page — confirm prices."},
@@ -735,11 +803,98 @@ const CLINICS = [
    tests:{hiv:null, chlamydia:null, gonorrhea:null, syphilis:null, herpes:null, hepatitis:null},
    methods:[], panelPriceIDR:null, resultHours:null,
    priceNote:"No STI prices published", timeNote:"Result time not published",
-   services:["Home / villa visits","HPV & hep B vaccines"],
+   services:["HPV & hep B vaccines"],
+   home:{note:"On-call doctor comes to homestays, villas and hotels around Ubud. Ask whether STI samples can be taken at home.", url:"https://ubudcare.com/service/"},
    hours:"Open 24 hours, every day", phone:"+62 811 3977 911", wa:"628113977911",
    site:"https://www.ubudcare.com/", source:"https://ubudcare.com/service/laboratory_ubud", status:"unconfirmed",
    note:"Walk-ins welcome."}
 ];
+/* Per-test prices (IDR, what a visitor pays unless `basis` says otherwise). Sources are the same pages linked on each listing.
+   p = single-test prices · fee = unavoidable visit charge (admin + consult) when buying single tests
+   pk = packages: n name, c price, t tests covered (all include the doctor consult) */
+const PRICE_ITEMS = {hiv:"HIV", syphilis:"Syphilis", ctng:"Chlamydia + gonorrhea", hepb:"Hepatitis B", hepc:"Hepatitis C", herpes:"Herpes"};
+const PRICES = {
+  bimc:{p:{}, fee:0, pk:[{n:"STD Screening package", c:1999000, t:["hiv","syphilis","ctng","hepb","hepc"]}],
+        basis:"Package only, consult included"},
+  siloam:{p:{hepb:177300, hepc:250200, herpes:523800}, fee:0, pk:[{n:"Premarital screening (male)", c:3500000, t:["hiv","syphilis","hepb","hepc"]}],
+        basis:"Online prices for Indonesian ID holders — visitors may pay more"},
+  kasihibu:{p:{}, fee:0, pk:[], basis:"No prices published"},
+  prodia:{p:{hiv:875000, syphilis:671000, hepb:306000}, fee:0, pk:[{n:"Hepatitis screen (A, B, C)", c:1875000, t:["hepb","hepc"]}],
+        basis:"Third-party listing, undated"},
+  hydro:{p:{}, fee:0, pk:[{n:"Basic", c:1040000, t:["hiv"]},{n:"Essential (PCR)", c:1988000, t:["ctng"]},
+        {n:"Comprehensive", c:2088000, t:["hiv","syphilis","herpes","hepb"]},
+        {n:"Premium Intimate Care", c:4888000, t:["hiv","syphilis","herpes","hepb","ctng"]}],
+        basis:"Packages only, consult included · KITAS holders pay roughly 25–40% less · second-hand source"},
+  kerti:{p:{hiv:135000, hepb:239000, hepc:199000, herpes:770000}, fee:100000, feeNote:"first-visit admin; a doctor consult is Rp 290k extra if needed", pk:[],
+        basis:"HIV test free for Indonesians · syphilis, chlamydia and gonorrhea prices not listed"},
+  balipeduli:{p:{hiv:200000, syphilis:225000, ctng:1100000, hepb:150000, hepc:150000, herpes:1300000}, fee:190000, feeNote:"admin Rp 40k + consult Rp 150k", pk:[],
+        basis:"Visitor fees from Feb 2026 · free for Indonesians"},
+  anggrek:{p:{hiv:200000, syphilis:225000, hepb:150000, hepc:150000, herpes:1300000}, fee:190000, feeNote:"admin Rp 40k + consult Rp 150k", pk:[],
+        basis:"Visitor fees from Feb 2026 · free for Indonesians · no PCR here"},
+  balimedika:{p:{hiv:100000, syphilis:150000, ctng:1000000, hepb:100000, hepc:100000, herpes:1500000}, fee:125000, feeNote:"consult Rp 100k + admin Rp 25k", pk:[],
+        basis:"June 2025 price list"},
+  ubudcare:{p:{}, fee:0, pk:[], basis:"No prices published"}
+};
+const fmtRp=n=> n>=1e6 ? "Rp "+(n/1e6).toFixed(2).replace(/0$/,"").replace(/\.0$/,"")+"M" : "Rp "+Math.round(n/1000)+"k";
+
+/* Cheapest way to get every selected test at one clinic: single tests only, or one package plus singles for the rest. */
+function quote(id, want){
+  const P=PRICES[id]; let best=null;
+  const singles=list=>list.every(t=>P.p[t]!=null) ? list.reduce((a,t)=>a+P.p[t],0) : null;
+  const consider=o=>{ if(!best || o.total<best.total) best=o; };
+  const s=singles(want);
+  if(s!=null && want.length) consider({total:s+P.fee, parts:want.map(t=>`${PRICE_ITEMS[t]} ${fmtRp(P.p[t])}`).concat(P.fee?[`visit fee ${fmtRp(P.fee)}`]:[]), extra:[]});
+  // one package, or two packages together, plus single tests for whatever is left
+  const combos=[]; P.pk.forEach((k,i)=>{ combos.push([k]); P.pk.slice(i+1).forEach(j=>combos.push([k,j])); });
+  combos.forEach(ks=>{
+    if(!ks.every(k=>want.some(t=>k.t.includes(t)))) return;
+    const cov=new Set(ks.flatMap(k=>k.t)), rest=want.filter(t=>!cov.has(t)), r=singles(rest);
+    if(r==null) return;
+    consider({total:ks.reduce((a,k)=>a+k.c,0)+r, parts:ks.map(k=>`<b>${k.n}</b> ${fmtRp(k.c)}`).concat(rest.map(t=>`${PRICE_ITEMS[t]} ${fmtRp(P.p[t])}`)), extra:[...cov].filter(t=>!want.includes(t))});
+  });
+  if(best) return best;
+  const missing=want.filter(t=>P.p[t]==null && !P.pk.some(k=>k.t.includes(t)));
+  return {total:null, missing};
+}
+
+let priceWant=new Set(["hiv","syphilis","ctng"]);
+function renderPrices(){
+  const want=Object.keys(PRICE_ITEMS).filter(t=>priceWant.has(t));
+  document.getElementById('pricePicks').innerHTML=Object.keys(PRICE_ITEMS).map(t=>`<button class="pv-pick ${priceWant.has(t)?'on':''}" data-t="${t}" aria-pressed="${priceWant.has(t)}">${PRICE_ITEMS[t]}</button>`).join("");
+  const rows=CLINICS.map(c=>({c,q:quote(c.id,want)})).sort((a,b)=>(a.q.total??Infinity)-(b.q.total??Infinity)||a.c.name.localeCompare(b.c.name));
+  const priced=rows.filter(r=>r.q.total!=null), max=Math.max(1,...priced.map(r=>r.q.total));
+  document.getElementById('priceRank').innerHTML = !want.length
+    ? `<p class="pv-sub" style="padding:14px 0">Pick at least one test to see prices.</p>`
+    : rows.map((r,i)=>{
+        const {c,q}=r, P=PRICES[c.id];
+        if(q.total==null){
+          const why = !Object.keys(P.p).length && !P.pk.length ? "No prices published — ask the clinic"
+            : q.missing.length ? `No published price for: ${q.missing.map(t=>PRICE_ITEMS[t]).join(", ")}`
+            : "These tests can't be priced together from its published list";
+          return `<div class="pv-row na"><div class="pv-name">${c.name}<small>${c.area}</small></div><div class="pv-bar"><div class="pv-total" style="text-align:left;min-width:0">${why}</div></div></div>`;
+        }
+        return `<div class="pv-row"><div class="pv-name">${c.name}${i===0?'<span class="pv-best">Lowest</span>':''}<small>${c.area} · ${STATUS[c.status].label}${c.home?' · 🏠 Home service':''}</small></div>
+          <div class="pv-bar"><div class="bar-track"><div class="bar-fill price" style="width:${Math.max(3,Math.round(q.total/max*100))}%"></div></div><div class="pv-total">${fmtRp(q.total)}</div></div>
+          <div class="pv-how">${q.parts.join(" + ")}${q.extra.length?` · also covers ${q.extra.map(t=>PRICE_ITEMS[t]).join(", ")}`:""}<br>${P.basis}${P.feeNote&&q.parts.some(x=>x.startsWith("visit fee"))?` · visit fee = ${P.feeNote}`:""}</div></div>`;
+      }).join("");
+
+  // per-test matrix
+  const items=Object.keys(PRICE_ITEMS);
+  const low={}; items.forEach(t=>{ const v=CLINICS.map(c=>PRICES[c.id].p[t]).filter(x=>x!=null); low[t]=v.length?Math.min(...v):null; });
+  document.getElementById('priceTable').innerHTML=`<thead><tr><th>Clinic</th>${items.map(t=>`<th>${PRICE_ITEMS[t]}</th>`).join("")}<th>Visit fee</th><th>Packages</th></tr></thead><tbody>`+
+    CLINICS.map(c=>{
+      const P=PRICES[c.id];
+      return `<tr><td class="clinic-name">${c.name}<small>${c.area}</small></td>
+        ${items.map(t=> P.p[t]!=null ? `<td class="${P.p[t]===low[t]?'low':''}">${fmtRp(P.p[t])}</td>` : P.pk.some(k=>k.t.includes(t)) ? `<td>pkg</td>` : `<td class="dim">—</td>`).join("")}
+        <td>${P.fee?fmtRp(P.fee):(Object.keys(P.p).length?'None listed':(P.pk.length?'Included':'<span style="color:#B4A794">—</span>'))}</td>
+        <td>${P.pk.length?P.pk.map(k=>`${k.n}: <b>${fmtRp(k.c)}</b>`).join("<br>"):'<span style="color:#B4A794">—</span>'}<small>${P.basis}</small></td></tr>`;
+    }).join("")+`</tbody>`;
+}
+document.getElementById('pricePicks').addEventListener('click',e=>{
+  const b=e.target.closest('.pv-pick'); if(!b) return;
+  priceWant.has(b.dataset.t)?priceWant.delete(b.dataset.t):priceWant.add(b.dataset.t); renderPrices();
+});
+
 const STATUS = {
   verified:{label:"✓ Checked Dec 2026", cls:"ok", tip:"Taken from the clinic's own published pages"},
   partial:{label:"◐ Partly confirmed", cls:"mid", tip:"Some details come from second-hand or undated sources"},
@@ -854,7 +1009,7 @@ function filtered(){
   let list=CLINICS.filter(c=>{
     if(activeTest!=="all" && c.tests[activeTest]!==true) return false;
     for(const m of activeMethods) if(!c.methods.includes(m)) return false;
-    for(const v of activeSvcs) if(!c.services.includes(v)) return false;
+    for(const v of activeSvcs) if(v==='home' ? !c.home : !c.services.includes(v)) return false;
     return true;
   });
   const key={price:c=>c.panelPriceIDR??Infinity, time:c=>c.resultHours??Infinity, rating:c=>-(ratingFor(c.id)?.avg??0), name:c=>c.name, near:c=>userPos?distKm(c):c.name};
@@ -872,7 +1027,7 @@ function render(){
     const have=Object.keys(c.tests).filter(t=>c.tests[t]===true), unk=Object.keys(c.tests).filter(t=>c.tests[t]===null);
     return `<article class="clinic-card ${selectedId===c.id?'selected':''}" data-id="${c.id}" tabindex="0">
       <div class="cc-top"><h3>${i+1}. ${c.name}</h3><span class="cc-area">${c.area}</span></div>
-      <span class="cc-status ${st.cls}" title="${st.tip}">${st.label}</span>
+      <span class="cc-status ${st.cls}" title="${st.tip}">${st.label}</span>${c.home?` <span class="cc-status home">🏠 Home service</span>`:""}
       <p style="font-size:13.5px;color:var(--muted);margin-top:6px">${c.desc}</p>
       <div class="cc-meta">
         <span>💰 <b>${c.priceNote}</b></span>
@@ -887,6 +1042,9 @@ function render(){
         ${c.services.map(v=>`<span class="pill svc">${v}</span>`).join("")}
       </div>
       ${unk.length?`<p class="cc-unk">Not published — ask the clinic: ${unk.map(t=>TEST_LABELS[t]).join(", ")}</p>`:""}
+      ${c.home?`<div class="cc-home"><b>🏠 They can come to you</b><p>${c.home.note}</p>
+        ${(c.home.wa||c.wa)?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${c.home.wa||c.wa}?text=${encodeURIComponent("Hello, I'd like to ask about a home visit for STI testing. Is that possible, and what would it cost?")}">Book a home visit on WhatsApp</a>`:`<a class="btn btn-teal" target="_blank" rel="noopener" href="${c.home.url}">Book a home visit ↗</a>`}
+        <a class="cc-home-more" target="_blank" rel="noopener" href="${c.home.url}">Home service details ↗</a></div>`:""}
       ${c.note?`<details class="cc-more"><summary>Prices &amp; details</summary><p>${c.note}</p></details>`:""}
       <div class="cc-actions">
         ${c.wa?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${c.wa}">WhatsApp</a>`:""}
@@ -935,7 +1093,7 @@ function renderCompare(list){
         <td class="clinic-name">${c.name}<small>${c.area} · ${STATUS[c.status].label}</small></td>
         ${tests.map(x=>`<td>${cell(c.tests[x])}</td>`).join("")}
         <td>${c.methods.map(m=>`<span class="pill method">${m}</span>`).join(" ")||'<span style="color:var(--muted)">—</span>'}</td>
-        <td style="min-width:170px">${c.services.map(v=>`<span class="pill svc">${v}</span>`).join(" ")}</td>
+        <td style="min-width:170px">${c.home?'<span class="pill home">🏠 Home service</span> ':''}${c.services.map(v=>`<span class="pill svc">${v}</span>`).join(" ")}</td>
         <td class="bar-cell">${c.panelPriceIDR?`<div class="bar-track"><div class="bar-fill price" style="width:${Math.round(c.panelPriceIDR/maxPrice*100)}%"></div></div><div class="bar-label">${fmtIDR(c.panelPriceIDR)}</div>`:`<div class="bar-label">Not published</div>`}</td>
         <td class="bar-cell">${c.resultHours?`<div class="bar-track"><div class="bar-fill time" style="width:${Math.max(4,Math.round(c.resultHours/maxTime*100))}%"></div></div>`:""}<div class="bar-label">${fmtHours(c.resultHours)}</div></td>
         <td>${r?`★ ${r.avg.toFixed(1)} <span style="color:var(--muted)">(${r.n})</span>`:'<span style="color:var(--muted)">—</span>'}</td>
@@ -1057,16 +1215,21 @@ document.getElementById('clinicList').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ const card=e.target.closest('.clinic-card'); if(card) selectClinic(card.dataset.id); }
 });
 
-const mapViewBtn=document.getElementById('mapViewBtn'), compareViewBtn=document.getElementById('compareViewBtn');
+const mapViewBtn=document.getElementById('mapViewBtn'), compareViewBtn=document.getElementById('compareViewBtn'), priceViewBtn=document.getElementById('priceViewBtn');
 function setView(mode){
   document.getElementById('mapView').style.display = mode==='map'?'block':'none';
   document.getElementById('compareView').style.display = mode==='compare'?'block':'none';
+  document.getElementById('priceView').style.display = mode==='price'?'block':'none';
+  priceViewBtn.classList.toggle('active',mode==='price');
+  document.querySelectorAll('.toolbar .chip, .toolbar .sep, #sortSel').forEach(x=>x.style.display = mode==='price'?'none':'');
   mapViewBtn.classList.toggle('active',mode==='map');
   compareViewBtn.classList.toggle('active',mode==='compare');
   if(mode==='map') setTimeout(()=>map.invalidateSize(),50);
 }
 mapViewBtn.onclick=()=>setView('map');
 compareViewBtn.onclick=()=>setView('compare');
+priceViewBtn.onclick=()=>setView('price');
+document.querySelectorAll('a[href="#prices"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); setView('price'); document.getElementById('find').scrollIntoView(); }));
 
 /* ---- modal ---- */
 let modalClinic=null, chosenStars=0;
@@ -1111,8 +1274,16 @@ document.getElementById('submitReview').onclick=()=>{
   saveReviews(all); closeModal(); render();
 };
 
+document.getElementById('homeCtaBtn').onclick=()=>{
+  setView('map');
+  const chip=document.querySelector('.chip[data-val="home"]');
+  if(!chip.classList.contains('active')) chip.click();
+  document.getElementById('find').scrollIntoView();
+};
+
 /* init */
 render();
+renderPrices();
 </script>
 </body>
 </html>
