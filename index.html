@@ -247,6 +247,11 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 /* ---------- Prices view ---------- */
 #priceView{display:none}
 .pv-sub{font-size:14px;color:var(--muted);margin-top:6px;max-width:760px}
+.pv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cur-toggle{display:inline-flex;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);padding:3px}
+.cur-toggle button{border:0;background:none;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--muted);min-height:36px;cursor:pointer}
+.cur-toggle button.on{background:var(--ink);color:#fff}
+.cur-note{font-size:12.5px;margin-top:8px}
 .pv-picks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
 .pv-pick{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted);min-height:38px}
 .pv-pick::before{content:"+ "}
@@ -461,12 +466,6 @@ footer b{color:#fff}
   <div>
     <h1>Getting tested should be <em>easy</em>, not awkward.</h1>
     <p>Find nearby clinics for STI &amp; STD testing, compare tests, turnaround times and prices, and learn what each test actually checks for — judgment-free.</p>
-    <p class="slogan">Ecstasy is on the other side of safety.</p>
-    <div class="hero-cta">
-      <a class="cta cta-primary" href="#find">Find a clinic near you →</a>
-      <a class="cta cta-secondary" href="#when">Not sure when to test?</a>
-    </div>
-    <p class="hero-note">🔒 No sign-up, no account — your searches and reviews stay on your device.</p>
   </div>
 </section>
 </div>
@@ -531,9 +530,15 @@ footer b{color:#fff}
 
   <div id="priceView">
     <div class="panel">
-      <h3>What would it cost me?</h3>
+      <div class="pv-top">
+        <h3>What would it cost me?</h3>
+        <div class="cur-toggle" id="curToggle" role="group" aria-label="Currency">
+          <button data-cur="IDR" aria-pressed="true" class="on">IDR · Rp</button><button data-cur="USD" aria-pressed="false">USD · $</button>
+        </div>
+      </div>
       <p class="pv-sub">Tick the tests you want. Each clinic's total uses its published visitor prices, picks the cheapest mix of single tests and packages, and adds any visit fee.</p>
       <div class="pv-picks" id="pricePicks" role="group" aria-label="Tests to price"></div>
+      <p class="pv-sub cur-note" id="curNote" hidden></p>
       <div id="priceRank"></div>
     </div>
     <div class="compare-wrap" style="margin-top:18px">
@@ -851,7 +856,10 @@ const PRICES = {
         basis:"June 2025 price list"},
   ubudcare:{p:{}, fee:0, pk:[], basis:"No prices published"}
 };
-const fmtRp=n=> n>=1e6 ? "Rp "+(n/1e6).toFixed(2).replace(/0$/,"").replace(/\.0$/,"")+"M" : "Rp "+Math.round(n/1000)+"k";
+/* Clinics charge in rupiah; USD is an approximate conversion at a fixed rate (checked 23 Dec 2026). */
+const USD_RATE=18400;
+let currency=(()=>{ try{ return localStorage.getItem('esh_cur_v1')==='USD'?'USD':'IDR'; }catch(e){ return 'IDR'; } })();
+const fmtRp=n=> currency==='USD' ? "$"+Math.round(n/USD_RATE).toLocaleString('en-US') : n>=1e6 ? "Rp "+(n/1e6).toFixed(2).replace(/0$/,"").replace(/\.0$/,"")+"M" : "Rp "+Math.round(n/1000)+"k";
 
 /* Cheapest way to get every selected test at one clinic: single tests only, or one package plus singles for the rest. */
 function quote(id, want){
@@ -876,6 +884,9 @@ function quote(id, want){
 let priceWant=new Set(["hiv","syphilis","ctng"]);
 function renderPrices(){
   const want=Object.keys(PRICE_ITEMS).filter(t=>priceWant.has(t));
+  document.querySelectorAll('#curToggle button').forEach(b=>{ const on=b.dataset.cur===currency; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  const cn=document.getElementById('curNote'); cn.hidden=currency!=='USD';
+  cn.textContent=`US dollar amounts are approximate, converted at Rp ${USD_RATE.toLocaleString('en-US')} to $1. Clinics charge in rupiah, and the notes under each price stay in rupiah.`;
   document.getElementById('pricePicks').innerHTML=Object.keys(PRICE_ITEMS).map(t=>`<button class="pv-pick ${priceWant.has(t)?'on':''}" data-t="${t}" aria-pressed="${priceWant.has(t)}">${PRICE_ITEMS[t]}</button>`).join("");
   const rows=CLINICS.map(c=>({c,q:quote(c.id,want)})).sort((a,b)=>(a.q.total??Infinity)-(b.q.total??Infinity)||a.c.name.localeCompare(b.c.name));
   const priced=rows.filter(r=>r.q.total!=null), max=Math.max(1,...priced.map(r=>r.q.total));
@@ -906,6 +917,10 @@ function renderPrices(){
         <td>${P.pk.length?P.pk.map(k=>`${k.n}: <b>${fmtRp(k.c)}</b>`).join("<br>"):'<span style="color:#B4A794">—</span>'}<small>${P.basis}</small></td></tr>`;
     }).join("")+`</tbody>`;
 }
+document.getElementById('curToggle').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  currency=b.dataset.cur; try{ localStorage.setItem('esh_cur_v1',currency); }catch(err){} renderPrices();
+});
 document.getElementById('pricePicks').addEventListener('click',e=>{
   const b=e.target.closest('.pv-pick'); if(!b) return;
   priceWant.has(b.dataset.t)?priceWant.delete(b.dataset.t):priceWant.add(b.dataset.t); renderPrices();
