@@ -775,9 +775,9 @@ const CLINICS = [
    priceNote:"Full PCR panel Rp 4.9M visitors · Rp 2.9M KITAS", timeNote:"Results in 24–48 hours",
    services:["HPV & hep B vaccines"],
    home:{note:"Doctor home and villa visits across Canggu, Seminyak, Kuta, Legian and Kerobokan. Ask whether STI samples can be taken at home.", url:"https://www.hydromedicalbali.com/home-visit-doctor-bali/"},
-   hours:"Open 24/7",
-   site:"https://www.hydromedicalbali.com/", source:"https://www.hydromedicalbali.com/std-test-bali/", status:"partial",
-   note:"Cheaper tiers: rapid HIV only from Rp 0.8M (KITAS) / 1.04M; HIV + syphilis + herpes + hep B Rp 1.6M / 2.1M. Hepatitis B only, no hep C. Clinic's site was down when checked, so these come from search-engine copies of its page — confirm prices."},
+   hours:"Open 24/7 · walk-ins accepted", phone:"+62 812 6000 7911", wa:"6281999571911",
+   site:"https://www.hydromedicalbali.com/", source:"https://www.hydromedicalbali.com/std-test-bali/", status:"verified",
+   note:"Cheaper tiers: rapid HIV only from Rp 0.8M (KITAS) / 1.04M; HIV + syphilis + herpes + hep B Rp 1.6M / 2.1M. Hepatitis B only, no hep C. Premium packages can take 48–72 hours. Other branches in Canggu, Berawa and Kuta."},
   {id:"kerti", name:"WM Medika Clinic (Yayasan Kerti Praja)", area:"Denpasar", lat:-8.7063431, lon:115.2198481,
    desc:"Non-profit sexual-health clinic running since 1995. Testing, treatment and counselling “without stigma or discrimination”.",
    tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
@@ -840,7 +840,7 @@ const PRICES = {
   hydro:{p:{}, fee:0, pk:[{n:"Basic", c:1040000, t:["hiv"]},{n:"Essential (PCR)", c:1988000, t:["ctng"]},
         {n:"Comprehensive", c:2088000, t:["hiv","syphilis","herpes","hepb"]},
         {n:"Premium Intimate Care", c:4888000, t:["hiv","syphilis","herpes","hepb","ctng"]}],
-        basis:"Packages only, consult included · KITAS holders pay roughly 25–40% less · second-hand source"},
+        basis:"Packages only, consult included · KITAS holders pay roughly 25–40% less"},
   kerti:{p:{hiv:135000, hepb:239000, hepc:199000, herpes:770000}, fee:100000, feeNote:"first-visit admin; a doctor consult is Rp 290k extra if needed", pk:[],
         basis:"HIV test free for Indonesians · syphilis, chlamydia and gonorrhea prices not listed"},
   balipeduli:{p:{hiv:200000, syphilis:225000, ctng:1100000, hepb:150000, hepc:150000, herpes:1300000}, fee:190000, feeNote:"admin Rp 40k + consult Rp 150k", pk:[],
@@ -925,6 +925,123 @@ document.getElementById('pricePicks').addEventListener('click',e=>{
     hours:"Hours not published for this branch", source:"https://prodia.co.id/id/lokasi",
     note:"Indicative chain prices from a third-party listing for the Denpasar branch, no date: HIV Rp 875k, syphilis screen Rp 671k, hep B Rp 306k. Phone and WhatsApp are the national call centre."});
   PRICES[b.id]=PRICES.prodia;
+});
+
+/* ---- Clinics added 23 Dec 2026 (second research round) ---- */
+const UNICARE={area:"", desc:"", tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+  methods:["PCR","Rapid","Antibody"], panelPriceIDR:4888000, resultHours:24,
+  priceNote:"Full PCR panel Rp 4.9M visitors · Rp 2.9M KITAS", timeNote:"Rapid tests under an hour; PCR within 24 hours",
+  services:["Hep A/B vaccine"],
+  home:{note:"Home visits by appointment for every STD package except the basic HIV-only one. No call-out fee is published.", url:"https://unicare-clinic.com/"},
+  hours:"Open 24 hours · STD tests by WhatsApp appointment only", phone:"+62 822 9829 8911", wa:"6282298298911",
+  site:"https://unicare-clinic.com/", source:"http://web.archive.org/web/20260615022751/https://unicare-clinic.com/std-test-ubud/", status:"partial",
+  note:"Packages include a doctor consult. Cheaper tiers: rapid HIV only Rp 0.8M (KITAS) / 1.04M; HIV + syphilis + herpes + hep B Rp 1.6M / 2.1M. Hepatitis B only, no hep C. Bring ID or passport. Prices are published for the Ubud branch (June 2026 copy — the clinic's site was down when checked) and may differ at other branches."};
+const NUSA={area:"", desc:"", tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+  methods:["Antibody"], panelPriceIDR:null, resultHours:48,
+  priceNote:"No prices published", timeNote:"Results typically in 24–48 hours",
+  services:[],
+  home:{note:"Doctor visits to homes, villas and hotels in selected areas, 24/7. Ask whether STI samples can be taken at home.", url:"https://nusamedica.com/primary-healthcare/"},
+  hours:"Hours vary by branch — several are 24-hour", phone:"+62 361 958 1015",
+  site:"https://nusamedica.com/", source:"https://nusamedica.com/blog/std-test-bali-get-tested-before-its-too-late/", status:"partial",
+  note:"The chain's site says it offers Basic, Advanced and Comprehensive STD screening but lists no prices, and doesn't say which branches take STI samples — message the branch first."};
+CLINICS.push(
+  {id:"bih", name:"Bali International Hospital", area:"Sanur", lat:-8.6772032, lon:115.2603306,
+   desc:"New international hospital in the Sanur health zone with a single all-in STD Screening Package: tests, GP consultation, admin fees and post-test counselling.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:null, hepatitis:true},
+   methods:["PCR","Antibody"], panelPriceIDR:2990000, resultHours:null,
+   priceNote:"STD Screening Package Rp 2.99M all-in", timeNote:"Result time not published",
+   services:["HPV vaccine","Hep B vaccine","Counselling"],
+   hours:"Emergency & WhatsApp line 24/7 · clinic hours not published", phone:"1500238", wa:"6281211661127",
+   site:"https://bih.id", source:"https://bih.id/packages/specialty-screening/std-screening-package", status:"verified",
+   note:"Package covers HIV, syphilis, chlamydia + gonorrhea PCR, hepatitis B and C. Hepatitis B vaccine package Rp 423k; HPV vaccine courses from Rp 4.6M. The hospital's package list showed a “no packages available” notice when checked — confirm it's bookable."},
+  {id:"tirta", name:"Fullerton Health Clinic (Tirta Medical Centre)", area:"Kuta", lat:-8.7037404, lon:115.1795135, approx:true,
+   desc:"GP clinic on Sunset Road with an HIV counselling-and-testing service. No STI panel — HIV, syphilis and hepatitis come inside its premarital check-up.",
+   tests:{hiv:true, chlamydia:null, gonorrhea:null, syphilis:true, herpes:null, hepatitis:true},
+   methods:["Antibody"], panelPriceIDR:1350000, resultHours:null,
+   priceNote:"Premarital check-up Rp 1.35M (HIV, syphilis, hep B/C + health check)", timeNote:"Result time not published",
+   services:["Counselling"],
+   home:{note:"“Home Care” visits to your residence in Bali. Ask whether STI samples can be taken at home.", url:"https://www.fullertonhealthclinic.com/home-visit"},
+   hours:"Listed elsewhere as Mon–Fri 07:00–21:00, Sat 07:00–13:00 — confirm", phone:"+62 361 9597022",
+   site:"https://www.fullertonhealthclinic.com/", source:"https://www.fullertonhealthclinic.com/mcu-package", status:"partial",
+   note:"Standalone HIV test price isn't published. The clinic's site shows two different WhatsApp numbers, so only the phone line is listed here."},
+  {...UNICARE, id:"unicareubud", name:"Unicare Clinic Ubud", area:"Ubud", lat:-8.5251848, lon:115.2635485, approx:true,
+   desc:"24-hour traveller clinic at Jl. Raya Pengosekan No. 88 with tiered STD packages up to a full PCR panel, each including a doctor consult."},
+  {...UNICARE, id:"unicarekuta", name:"Unicare Clinic Kuta", area:"Kuta", lat:-8.7101317, lon:115.1787340, approx:true,
+   desc:"Unicare's Kuta branch at Istana Kuta Galeria, Jl. Patih Jelantik. Same STD packages as its Ubud branch — confirm prices for this branch."},
+  {...UNICARE, id:"unicareuluwatu", name:"Unicare Clinic Uluwatu", area:"Uluwatu", lat:-8.8369550, lon:115.1067119, approx:true,
+   desc:"Unicare's Uluwatu branch at Jl. Uluwatu No. 88, Pecatu. Same STD packages as its Ubud branch — confirm prices for this branch."},
+  {...UNICARE, id:"unicarenusadua", name:"Unicare Clinic Nusa Dua", area:"Nusa Dua", lat:-8.8049087, lon:115.2179443, approx:true,
+   desc:"Unicare's Nusa Dua branch on Jl. Siligita, Benoa. Same STD packages as its Ubud branch — confirm prices for this branch."},
+  {id:"dewa", name:"Dewa Medical", area:"Kerobokan", lat:-8.6830749, lon:115.1770584, approx:true,
+   desc:"Mainly a mobile service: a doctor comes to you anywhere from Ubud to Uluwatu. Offers anonymous testing with no ID or passport required.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody","Antigen"], panelPriceIDR:4600000, resultHours:48,
+   priceNote:"Premium panel Rp 4.6M · chlamydia + gonorrhea PCR Rp 2.0M · rapid HIV Rp 550k", timeNote:"Results in 24–48 hours by WhatsApp",
+   services:["HPV vaccine","Hep B vaccine","Anonymous testing"],
+   home:{note:"Home, villa and hotel STI sampling island-wide (Ubud, Canggu, Seminyak, Sanur, Uluwatu, Nusa Dua) for Rp 450k per visit on top of the test price.", url:"https://dewamedical.com/std-testing.html"},
+   hours:"STD bookings 09:00–21:00 daily · doctor call-outs 24/7", phone:"+62 823 4091 9695", wa:"6282340919695",
+   site:"https://dewamedical.com/", source:"https://dewamedical.com/std-testing.html", status:"verified",
+   note:"Packages include a doctor consult: Basic (chlamydia + gonorrhea PCR) Rp 2.0M; Standard 6-pathogen PCR Rp 3.0M; Advanced 8-pathogen PCR incl. herpes Rp 3.6M; Premium adds 4th-gen HIV, syphilis and hep B for Rp 4.6M. Hepatitis C isn't in the packages. Base address Jl. Gn. Tangkuban Perahu No. 5X, Kerobokan Kelod."},
+  {id:"trishnanda", name:"Trishnanda Care Centre", area:"Badung", lat:-8.5786196, lon:115.1753331, approx:true,
+   desc:"24/7 mobile medical service that brings STD testing to your villa, hotel or homestay across south Bali and Ubud, with no separate call-out fee listed.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:5275000, resultHours:24,
+   priceNote:"13-test panel Rp 5.28M · rapid HIV Rp 1.28M · chlamydia + gonorrhea PCR Rp 3.1M", timeNote:"About 24 hours; its own pages vary from 4 hours to 3 days",
+   services:["HPV vaccine","Hep B vaccine"],
+   home:{note:"This is its main service: testing at your villa, hotel or homestay in Canggu, Seminyak, Kuta, Denpasar, Sanur, Nusa Dua, Uluwatu and Ubud. Its price list says villa delivery is free.", url:"https://trishnandacarecentre.com/doctor-on-call/"},
+   hours:"Open 24/7 · book by WhatsApp", phone:"+62 897 3969 711", wa:"628973969711",
+   site:"https://trishnandacarecentre.com", source:"https://trishnandacarecentre.com/medical-tests", status:"partial",
+   note:"Consult-inclusive packages from its price list: Vital Check (rapid HIV) Rp 1.275M; Full Scope (HIV, syphilis, herpes, hep B) Rp 3.065M; Targeted Care (chlamydia + gonorrhea PCR) Rp 3.1M; Total Guard Rp 5.275M. Its blog posts quote different prices — confirm by WhatsApp. Base address Jl. Menuh 2 No. 8, Kapal."},
+  {id:"apollo", name:"Apollo Medical Clinic Ubud", area:"Ubud", lat:-8.5227876, lon:115.2421323, approx:true,
+   desc:"24-hour GP clinic on Jl. Raya Tebongkang offering confidential STD screening and house calls. A new clinic that publishes no prices yet.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:null, hepatitis:null},
+   methods:["PCR","Rapid"], panelPriceIDR:null, resultHours:null,
+   priceNote:"No prices published", timeNote:"Result time not published",
+   services:["Hep A/B vaccine"],
+   home:{note:"House-call doctor to hotels and villas. Ask whether STI samples can be taken on a house call, and the fee.", url:"https://www.apolloclinicbali.com/service/rJiZYF1ZPh"},
+   hours:"Open 24 hours, every day", phone:"+62 857 3555 6177", wa:"6285735556177",
+   site:"https://www.apolloclinicbali.com/", source:"https://www.apolloclinicbali.com/service/botbUrX1mF", status:"partial",
+   note:"Details come only from the clinic's own website; no street number is published."},
+  {id:"yrs", name:"Yayasan Rama Sesana", area:"Denpasar", lat:-8.6565446, lon:115.2124325,
+   desc:"Non-profit sexual and reproductive health clinic on the first floor of Pasar Badung market, mainly serving women. Free or by donation; everyone is welcome.",
+   tests:{hiv:true, chlamydia:null, gonorrhea:null, syphilis:null, herpes:null, hepatitis:null},
+   methods:[], panelPriceIDR:null, resultHours:null,
+   priceNote:"Free or by donation", timeNote:"Result time not published",
+   services:["Free or by donation","HIV treatment","Counselling"],
+   hours:"Mon–Sat (times not published)", phone:"+62 361 723573", wa:"6281236790126",
+   site:"https://www.yrsbali.org/", source:"https://kpa.denpasarkota.go.id/page/layanan-tes-hiv", status:"unconfirmed",
+   note:"Listed by Denpasar's AIDS commission as an HIV testing, HIV care and STI service, but the clinic's own site doesn't name individual tests. It also runs a Sanur clinic two days a week (Jl. Danau Tondano No. 1)."},
+  {...NUSA, id:"nusacanggu", name:"Nusa Medica Clinic Canggu", area:"Canggu", lat:-8.6498642, lon:115.1369456,
+   desc:"24-hour traveller clinic at Jl. Pantai Batu Bolong No. 34. Confidential STI testing with a doctor consultation first.", hours:"Open 24 hours", wa:"6281805900100"},
+  {...NUSA, id:"nusapecatu", name:"Nusa Medica Clinic Pecatu", area:"Uluwatu", lat:-8.8120, lon:115.1040, approx:true,
+   desc:"Nusa Medica's Bukit branch on Jl. Labuansait, Pecatu. Confidential STI testing with a doctor consultation first.", wa:"6281234513030"},
+  {...NUSA, id:"nusaubud", name:"Nusa Medica Clinic Ubud", area:"Ubud", lat:-8.5002104, lon:115.2647820, approx:true,
+   desc:"Nusa Medica's Ubud branch at Jl. Suweta No. 18. Confidential STI testing with a doctor consultation first.", wa:"6281933707911"},
+  {...NUSA, id:"nusasanur", name:"Nusa Medica Clinic Sanur", area:"Sanur", lat:-8.7021015, lon:115.2587773, approx:true,
+   desc:"Nusa Medica's Sanur branch at Jl. By Pass Ngurah Rai No. 407. Its site doesn't confirm STI testing at this branch — ask first.", wa:"6281818811911"},
+  {...NUSA, id:"nusalembongan", name:"Nusa Medica Clinic Nusa Lembongan", area:"Nusa Lembongan", lat:-8.6656914, lon:115.4511126,
+   desc:"24-hour clinic in Jungutbatu — the listed option on Nusa Lembongan. Its site doesn't confirm STI testing at this branch — ask first.", hours:"Open 24 hours", wa:"6281908911911"},
+  {...NUSA, id:"nusapenida", name:"Nusa Medica Clinic Nusa Penida", area:"Nusa Penida", lat:-8.6820, lon:115.4880, approx:true,
+   desc:"24-hour clinic at Jl. Raya Toya Pakeh No. 55 — the listed option on Nusa Penida. Its site doesn't confirm STI testing at this branch — ask first.", hours:"Open 24 hours", wa:"6281238465656"}
+);
+const UNICARE_PRICES={p:{}, fee:0, pk:[{n:"Basic", c:1040000, t:["hiv"]},{n:"Essential (PCR)", c:1988000, t:["ctng"]},
+  {n:"Comprehensive", c:2088000, t:["hiv","syphilis","herpes","hepb"]},
+  {n:"Premium Intimate Care", c:4888000, t:["hiv","syphilis","herpes","hepb","ctng"]}],
+  basis:"Packages only, consult included · KITAS holders pay roughly 25–40% less · Ubud prices from a June 2026 copy of its site"};
+const NO_PRICES={p:{}, fee:0, pk:[], basis:"No prices published"};
+Object.assign(PRICES,{
+  bih:{p:{}, fee:0, pk:[{n:"STD Screening Package", c:2990000, t:["hiv","syphilis","ctng","hepb","hepc"]}], basis:"Package only, consult and admin included"},
+  tirta:{p:{}, fee:0, pk:[{n:"Premarital check-up (Basic)", c:1350000, t:["hiv","syphilis","hepb","hepc"]}], basis:"Only sold inside a premarital health check"},
+  unicareubud:UNICARE_PRICES, unicarekuta:UNICARE_PRICES, unicareuluwatu:UNICARE_PRICES, unicarenusadua:UNICARE_PRICES,
+  dewa:{p:{hiv:550000}, fee:0, pk:[{n:"Basic (PCR)", c:2000000, t:["ctng"]},{n:"Advanced PCR", c:3600000, t:["ctng","herpes"]},
+        {n:"Premium", c:4600000, t:["ctng","herpes","hepb","hiv","syphilis"]}],
+        basis:"Packages include consult · home visit adds Rp 450k · a consult for a single HIV test may cost extra (from Rp 250k)"},
+  trishnanda:{p:{}, fee:0, pk:[{n:"Vital Check", c:1275000, t:["hiv"]},{n:"Targeted Care (PCR)", c:3100000, t:["ctng"]},
+        {n:"Full Scope", c:3065000, t:["hiv","syphilis","herpes","hepb"]},
+        {n:"Total Guard", c:5275000, t:["ctng","herpes","syphilis","hiv","hepb"]}],
+        basis:"Packages include consult and villa visit · its blog quotes different prices — confirm"},
+  apollo:NO_PRICES, yrs:{p:{}, fee:0, pk:[], basis:"Free or by donation — no price list"},
+  nusacanggu:NO_PRICES, nusapecatu:NO_PRICES, nusaubud:NO_PRICES, nusasanur:NO_PRICES, nusalembongan:NO_PRICES, nusapenida:NO_PRICES
 });
 
 const STATUS = {
@@ -1014,7 +1131,7 @@ const markers={};
 /* Referral tracking without a backend: each code is ESH-<clinic tag>-<4 characters unique to this browser>.
    The code rides along in the pre-written WhatsApp message and is shown on the card, so a clinic can
    count the enquiries that came from this site. Nothing is sent to us. */
-const CLINIC_TAG={bimc:"BIMC", siloam:"SLM", kasihibu:"KIH", prodia:"PRD", hydro:"HYD", kerti:"WMM", balipeduli:"BPD", anggrek:"ANG", balimedika:"BMD", ubudcare:"UBC"};
+const CLINIC_TAG={bimc:"BIMC", siloam:"SLM", kasihibu:"KIH", prodia:"PRD", hydro:"HYD", kerti:"WMM", balipeduli:"BPD", anggrek:"ANG", balimedika:"BMD", ubudcare:"UBC", bih:"BIH", tirta:"FHC", dewa:"DWM", trishnanda:"TCC", apollo:"APL", yrs:"YRS"};
 const visitorTag=(()=>{
   const K="esh_ref_v1", A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let v=null; try{ v=localStorage.getItem(K); }catch(e){}
@@ -1024,7 +1141,7 @@ const visitorTag=(()=>{
   }
   return v;
 })();
-const bookingCode=id=>`ESH-${CLINIC_TAG[id]||(id.startsWith("prodia")?"PRD":id.toUpperCase())}-${visitorTag}`;
+const bookingCode=id=>`ESH-${CLINIC_TAG[id]||(id.startsWith("prodia")?"PRD":id.startsWith("unicare")?"UNI":id.startsWith("nusa")?"NMC":id.toUpperCase())}-${visitorTag}`;
 const waLink=(num,id,msg)=>`https://wa.me/${num}?text=${encodeURIComponent(`${msg}\n\nBooking code: ${bookingCode(id)} (via Easy Sexual Health)`)}`;
 
 /* ============ REVIEWS (localStorage) ============ */
