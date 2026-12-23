@@ -226,6 +226,12 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 .marker-pin span{transform:rotate(45deg);color:#fff;font-size:13px;font-weight:800;font-family:var(--font-head)}
 .marker-pin.dim{background:#C9BBA8}
 
+/* ---------- Booking code ---------- */
+.cc-code{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:9px 12px;border:1.5px dashed var(--border);border-radius:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.cc-code code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;color:var(--ink);background:#FBF6EE;border-radius:6px;padding:2px 7px;letter-spacing:.03em}
+.cc-code button{border:1.5px solid var(--border);background:var(--surface);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700;color:var(--teal-deep)}
+.cc-code span{font-weight:500;flex-basis:100%}
+
 /* ---------- Home service ---------- */
 .cc-status.home,.pill.home{background:var(--violet-soft);color:#5636D6}
 .cc-home{margin-top:10px;background:var(--violet-soft);border-radius:12px;padding:12px 14px;font-size:13.5px}
@@ -329,7 +335,8 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 .hero .intro p.slogan{font-family:var(--font-head);font-weight:700;font-size:clamp(19px,2.4vw,24px);color:var(--ink);margin-top:20px;padding-left:14px;border-left:4px solid var(--coral);max-width:none}
 .hero-note{font-size:13.5px;color:var(--muted);margin-top:14px;font-weight:500}
 
-.reassure{padding-top:0;gap:14px}
+.reassure{padding-top:0;gap:14px;margin-top:44px}
+.hero{padding-bottom:10px}
 .reassure div{border:1px solid var(--border);box-shadow:var(--shadow);padding:18px;transition:transform .18s, box-shadow .18s;background:rgba(255,255,255,.9)}
 .reassure div:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(38,34,30,.09),0 18px 40px rgba(38,34,30,.07)}
 .reassure .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;margin-bottom:12px;background:var(--teal-soft)}
@@ -462,13 +469,6 @@ footer b{color:#fff}
     <p class="hero-note">🔒 No sign-up, no account — your searches and reviews stay on your device.</p>
   </div>
 </section>
-
-<div class="reassure" aria-label="Why testing is worth it">
-  <div><span class="ico">🤝</span><b>Testing is routine</b>Clinics do this all day, every day. Nobody is judging — you're just looking after yourself.</div>
-  <div><span class="ico">🫥</span><b>Most STIs have no symptoms</b>Feeling fine isn't the same as being clear. A test is the only way to know.</div>
-  <div><span class="ico">💊</span><b>Most are curable</b>Chlamydia, gonorrhea, syphilis and trich are cured with antibiotics. The rest are very manageable.</div>
-  <div><span class="ico">⚡</span><b>It's quicker than you think</b>A rapid HIV or syphilis test gives an answer in about 20 minutes.</div>
-</div>
 </div>
 
 <main class="explorer" id="find">
@@ -547,6 +547,13 @@ footer b{color:#fff}
     <p class="pv-fine">Prices in Indonesian rupiah, as published by each clinic or the source linked on its listing (checked Dec 2026). They are what a visitor pays unless noted; residents and Indonesian citizens often pay less, and some clinics are free for Indonesians. Tests differ in type between clinics (for example a rapid test versus a lab test), so the cheapest isn't always like-for-like. Confirm with the clinic before you go.</p>
   </div>
 </main>
+
+<div class="reassure" aria-label="Why testing is worth it">
+  <div><span class="ico">🤝</span><b>Testing is routine</b>Clinics do this all day, every day. Nobody is judging — you're just looking after yourself.</div>
+  <div><span class="ico">🫥</span><b>Most STIs have no symptoms</b>Feeling fine isn't the same as being clear. A test is the only way to know.</div>
+  <div><span class="ico">💊</span><b>Most are curable</b>Chlamydia, gonorrhea, syphilis and trich are cured with antibiotics. The rest are very manageable.</div>
+  <div><span class="ico">⚡</span><b>It's quicker than you think</b>A rapid HIV or syphilis test gives an answer in about 20 minutes.</div>
+</div>
 
 <section class="section band" id="when">
   <div class="section-head">
@@ -752,7 +759,7 @@ const CLINICS = [
    site:"https://kih.co.id/", source:"https://kih.co.id/facilities/laboratory", status:"partial",
    note:"Lab page lists hepatitis B/C screening, HPV DNA, and microscopy for gonorrhea and trichomonas only."},
   {id:"prodia", name:"Prodia Health Care Renon", area:"Denpasar", lat:-8.6715659, lon:115.2141693,
-   desc:"Branch of Indonesia's largest lab chain — blood tests without a consultation. (There is no Prodia branch in Sanur; this is the nearest.)",
+   desc:"Main Denpasar branch of Prodia, Indonesia's largest lab chain (five branches in Bali). Blood tests without a consultation. Jl. Raya Puputan No. 56, Renon.",
    tests:{hiv:true, chlamydia:null, gonorrhea:null, syphilis:true, herpes:null, hepatitis:true},
    methods:["Antibody"], panelPriceIDR:1852000, resultHours:null,
    priceNote:"HIV + syphilis + hep B ≈ Rp 1.85M", timeNote:"Result time not published",
@@ -904,6 +911,22 @@ document.getElementById('pricePicks').addEventListener('click',e=>{
   priceWant.has(b.dataset.t)?priceWant.delete(b.dataset.t):priceWant.add(b.dataset.t); renderPrices();
 });
 
+/* Prodia's other Bali branches, from the chain's own location list (records dated 2022 — confirm the branch is open).
+   Test menu, prices and contacts are the chain-wide ones shown for Renon. Pins marked approx are street- or district-level. */
+[
+  {id:"prodiakuta", name:"Prodia Kuta", area:"Kuta", lat:-8.7368482, lon:115.1780651, addr:"Klinik Cahaya Bunda, Jl. Raya Kuta 333X"},
+  {id:"prodiagianyar", name:"Prodia Gianyar", area:"Gianyar", lat:-8.5409726, lon:115.3153376, approx:true, addr:"Jl. By Pass Dharma Giri No. 77, Bitera"},
+  {id:"prodiatabanan", name:"Prodia Kediri (Tabanan)", area:"Tabanan", lat:-8.5756499, lon:115.1257559, approx:true, addr:"Jl. Ir. Soekarno, Kediri"},
+  {id:"prodiasingaraja", name:"Prodia Singaraja", area:"Singaraja", lat:-8.1196808, lon:115.0922499, approx:true, addr:"Jl. Ngurah Rai No. 25"}
+].forEach(b=>{
+  const base=CLINICS.find(c=>c.id==="prodia");
+  CLINICS.push({...base, ...b, approx:!!b.approx,
+    desc:`Prodia branch at ${b.addr}. Blood tests without a consultation — same chain-wide test menu as the Renon branch; confirm opening hours and prices with the branch.`,
+    hours:"Hours not published for this branch", source:"https://prodia.co.id/id/lokasi",
+    note:"Indicative chain prices from a third-party listing for the Denpasar branch, no date: HIV Rp 875k, syphilis screen Rp 671k, hep B Rp 306k. Phone and WhatsApp are the national call centre."});
+  PRICES[b.id]=PRICES.prodia;
+});
+
 const STATUS = {
   verified:{label:"✓ Checked Dec 2026", cls:"ok", tip:"Taken from the clinic's own published pages"},
   partial:{label:"◐ Partly confirmed", cls:"mid", tip:"Some details come from second-hand or undated sources"},
@@ -987,6 +1010,23 @@ function distKm(c){
 }
 const markers={};
 
+/* ============ BOOKING CODES ============ */
+/* Referral tracking without a backend: each code is ESH-<clinic tag>-<4 characters unique to this browser>.
+   The code rides along in the pre-written WhatsApp message and is shown on the card, so a clinic can
+   count the enquiries that came from this site. Nothing is sent to us. */
+const CLINIC_TAG={bimc:"BIMC", siloam:"SLM", kasihibu:"KIH", prodia:"PRD", hydro:"HYD", kerti:"WMM", balipeduli:"BPD", anggrek:"ANG", balimedika:"BMD", ubudcare:"UBC"};
+const visitorTag=(()=>{
+  const K="esh_ref_v1", A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let v=null; try{ v=localStorage.getItem(K); }catch(e){}
+  if(!/^[A-Z2-9]{4}$/.test(v||"")){
+    v=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>A[b%A.length]).join("");
+    try{ localStorage.setItem(K,v); }catch(e){}
+  }
+  return v;
+})();
+const bookingCode=id=>`ESH-${CLINIC_TAG[id]||(id.startsWith("prodia")?"PRD":id.toUpperCase())}-${visitorTag}`;
+const waLink=(num,id,msg)=>`https://wa.me/${num}?text=${encodeURIComponent(`${msg}\n\nBooking code: ${bookingCode(id)} (via Easy Sexual Health)`)}`;
+
 /* ============ REVIEWS (localStorage) ============ */
 const RKEY="esh_reviews_v1";
 const loadReviews=()=>JSON.parse(localStorage.getItem(RKEY)||"{}");
@@ -1052,15 +1092,16 @@ function render(){
       </div>
       ${unk.length?`<p class="cc-unk">Not published — ask the clinic: ${unk.map(t=>TEST_LABELS[t]).join(", ")}</p>`:""}
       ${c.home?`<div class="cc-home"><b>🏠 They can come to you</b><p>${c.home.note}</p>
-        ${(c.home.wa||c.wa)?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${c.home.wa||c.wa}?text=${encodeURIComponent("Hello, I'd like to ask about a home visit for STI testing. Is that possible, and what would it cost?")}">Book a home visit on WhatsApp</a>`:`<a class="btn btn-teal" target="_blank" rel="noopener" href="${c.home.url}">Book a home visit ↗</a>`}
+        ${(c.home.wa||c.wa)?`<a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(c.home.wa||c.wa,c.id,"Hello, I'd like to ask about a home visit for STI testing. Is that possible, and what would it cost?")}">Book a home visit on WhatsApp</a>`:`<a class="btn btn-teal" target="_blank" rel="noopener" href="${c.home.url}">Book a home visit ↗</a>`}
         <a class="cc-home-more" target="_blank" rel="noopener" href="${c.home.url}">Home service details ↗</a></div>`:""}
       ${c.note?`<details class="cc-more"><summary>Prices &amp; details</summary><p>${c.note}</p></details>`:""}
       <div class="cc-actions">
-        ${c.wa?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${c.wa}">WhatsApp</a>`:""}
+        ${c.wa?`<a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(c.wa,c.id,"Hello, I'd like to ask about STI testing. What are your prices and when can I come in?")}">WhatsApp</a>`:""}
         ${c.phone?`<a class="btn btn-ghost" href="tel:${c.phone.replace(/\s/g,"")}">Call</a>`:""}
         <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">Directions ↗</a>
         <button class="btn btn-ghost" data-act="review" data-id="${c.id}">Reviews${r?` ★ ${r.avg.toFixed(1)} (${r.n})`:""}</button>
       </div>
+      <div class="cc-code">Booking code <code>${bookingCode(c.id)}</code><button type="button" data-act="copy" data-code="${bookingCode(c.id)}">Copy</button><span>Mention it when you message, call or walk in.</span></div>
       <div class="cc-links"><a target="_blank" rel="noopener" href="${c.site}">Website ↗</a> · <a target="_blank" rel="noopener" href="${c.source}">Source for this listing ↗</a></div>
     </article>`;
   }).join("");
@@ -1214,6 +1255,10 @@ document.getElementById('sortSel').addEventListener('change',e=>{
 });
 
 document.getElementById('clinicList').addEventListener('click',e=>{
+  const cp=e.target.closest('[data-act="copy"]');
+  if(cp){ e.stopPropagation();
+    const done=()=>{ cp.textContent="Copied ✓"; setTimeout(()=>cp.textContent="Copy",1500); };
+    navigator.clipboard?.writeText(cp.dataset.code).then(done,()=>{}); return; }
   const btn=e.target.closest('[data-act="review"]');
   if(btn){ openModal(btn.dataset.id); e.stopPropagation(); return; }
   if(e.target.closest('a')) return;
