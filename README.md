@@ -16,14 +16,15 @@ A friendly, judgment-free resource that helps people find nearby clinics for STI
 
 ## Status / roadmap
 
-- [ ] Verify clinic data (test menus, prices, turnaround) clinic-by-clinic — **current data is indicative draft only**
+- [x] Clinic data researched from clinics' own published pages (Dec 2026) — each listing links its source and is marked verified / partly confirmed / call to confirm
+- [ ] Confirm by phone the items clinics don't publish (Kasih Ibu, UbudCare, Prodia prices, Hydro Medical prices)
 - [ ] WhatsApp/contact buttons per clinic
 - [ ] Real review backend (currently localStorage)
 - [ ] More regions beyond Bali
 
 ## Tech
 
-Single self-contained `index.html` — no build step, no framework. Leaflet + OpenStreetMap/CARTO tiles. Clinic coordinates geocoded from OpenStreetMap.
+Single self-contained `index.html` — no build step, no framework. Leaflet + Esri Light Gray Canvas tiles. Clinic coordinates geocoded from OpenStreetMap.
 
 ## Disclaimer
 

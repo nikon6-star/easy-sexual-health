@@ -82,7 +82,7 @@ header{position:sticky;top:0;z-index:1100;background:rgba(255,251,245,.92);backd
 /* ---------- Compare view ---------- */
 #compareView{display:none}
 .compare-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
-table.compare{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+table.compare{border-collapse:collapse;width:100%;min-width:1080px;font-size:14px}
 .compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
 .compare thead th{font-family:var(--font-head);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#FBF6EE;position:sticky;top:0}
 .compare .clinic-name{font-weight:700;font-family:var(--font-head);font-size:15px;white-space:nowrap}
@@ -143,6 +143,56 @@ table.compare{border-collapse:collapse;width:100%;min-width:900px;font-size:14px
 .wc-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:10px;padding-left:184px}
 .wc-note{font-size:13px;color:var(--muted);margin-top:14px}
 
+/* ---------- Encouragement: hero CTAs, reassurance, timing tool, steps ---------- */
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;min-height:46px;transition:.15s}
+.cta-primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(14,147,132,.28)}
+.cta-primary:hover{background:var(--teal-deep)}
+.cta-secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--border)}
+.cta-secondary:hover{border-color:var(--teal)}
+.reassure{max-width:1200px;margin:0 auto;padding:6px 24px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reassure div{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.reassure b{display:block;font-family:var(--font-head);font-size:15.5px;color:var(--ink);margin-bottom:2px}
+.reassure .ico{font-size:20px;display:block;margin-bottom:6px}
+
+.when-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.panel h3{font-size:18px}
+.days-readout{font-family:var(--font-head);font-weight:800;font-size:26px;color:var(--teal-deep);margin-top:14px}
+#daysRange{width:100%;margin:12px 0 4px;accent-color:var(--teal);height:28px}
+.range-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:700}
+.pep{display:none;margin-top:16px;background:var(--coral-soft);border:1.5px solid #F8BFCB;border-radius:12px;padding:12px 14px;font-size:14px;color:#8E1F36}
+.pep.show{display:block}
+.t-rows{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.t-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#FBF6EE;font-size:14px}
+.t-row .t-ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 auto}
+.t-row.ready .t-ico{background:var(--teal)}
+.t-row.partial .t-ico{background:var(--sun)}
+.t-row.wait .t-ico{background:#C9BBA8}
+.t-row .t-name{font-weight:700;min-width:150px}
+.t-row .t-status{color:var(--muted);margin-left:auto;text-align:right;font-size:13.5px}
+.t-row.ready .t-status{color:var(--teal-deep);font-weight:700}
+.t-summary{margin-top:16px;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--teal-deep);font-weight:500}
+.t-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.t-actions .btn{padding:10px 16px;min-height:42px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.t-fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+.often{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.often li{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14px;color:#4A4239}
+.often .when{font-family:var(--font-head);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;padding:5px 9px;white-space:nowrap;height:fit-content;background:var(--violet-soft);color:#5636D6}
+.often li.now .when{background:var(--coral-soft);color:#B4233F}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.step{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;counter-increment:step;position:relative}
+.step::before{content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--font-head);font-weight:800;font-size:15px;margin-bottom:12px}
+.step h3{font-size:16.5px}
+.step p{font-size:14px;color:#4A4239;margin-top:6px}
+.step .mins{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-soft);border-radius:6px;padding:3px 8px}
+.positive-box{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.positive-box .panel p{font-size:14.5px;color:#4A4239;margin-top:8px}
+.positive-box .panel ul{margin:8px 0 0 18px;font-size:14.5px;color:#4A4239}
+.positive-box .panel li{margin-top:4px}
+.cc-dist{color:var(--teal-deep);font-weight:700}
+
 /* ---------- Modal ---------- */
 .modal-backdrop{position:fixed;inset:0;background:rgba(38,34,30,.45);display:none;place-items:center;z-index:2000;padding:20px}
 .modal-backdrop.open{display:grid}
@@ -175,12 +225,127 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 .marker-pin span{transform:rotate(45deg);color:#fff;font-size:13px;font-weight:800;font-family:var(--font-head)}
 .marker-pin.dim{background:#C9BBA8}
 
+/* ---------- Symptom timeline ---------- */
+.sx-row{display:grid;grid-template-columns:190px 1fr 120px;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.sx-row:last-of-type{border-bottom:0}
+.sx-name{font-weight:700;font-size:14px}
+.sx-name small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:1px}
+.sx-track{background:#F3EBDF;border-radius:99px;height:14px;position:relative}
+.sx-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#F8899C,var(--coral))}
+.sx-fill.open{border-radius:99px 0 0 99px;background:linear-gradient(90deg,#F8899C,var(--coral) 70%,rgba(242,97,122,.25))}
+.sx-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #B4233F;transform:translate(-50%,-50%)}
+.sx-label{font-size:12.5px;font-weight:800;color:#B4233F}
+.sx-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:10px;padding:0 134px 0 204px}
+.sx-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:14px}
+.sx-key span{display:inline-flex;align-items:center;gap:6px}
+.sx-warn{margin-top:16px;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--teal-deep)}
+
+/* ---------- Clinic card details ---------- */
+.cc-status{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:3px 8px}
+.cc-status.ok{background:var(--teal-soft);color:var(--teal-deep)}
+.cc-status.mid{background:var(--sun-soft);color:#8A5A00}
+.cc-status.unk{background:#F1ECE4;color:var(--muted)}
+.pill.svc{background:var(--sun-soft);color:#8A5A00}
+.pill{display:inline-block;white-space:nowrap;margin:2px 0}
+.cc-unk{font-size:12.5px;color:var(--muted);margin-top:8px}
+.cc-more{margin-top:8px;font-size:13.5px}
+.cc-more summary{cursor:pointer;font-weight:700;color:var(--teal-deep)}
+.cc-more p{margin-top:6px;color:#4A4239}
+.cc-actions{flex-wrap:wrap}
+.cc-actions a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn-wa{background:#1FA855;color:#fff}
+.btn-wa:hover{background:#178A45}
+.cc-links{font-size:12.5px;margin-top:10px;color:var(--muted)}
+.avail.unk{background:var(--sun-soft);color:#8A5A00;border:1.5px solid var(--sun)}
+.chip[data-group="svc"].active{background:var(--coral);border-color:var(--coral);box-shadow:0 4px 10px rgba(242,97,122,.25)}
+
+/* ---------- Visual refresh ---------- */
+:focus-visible{outline:3px solid rgba(14,147,132,.45);outline-offset:2px;border-radius:6px}
+::selection{background:var(--teal-soft)}
+.logo,.nav-links a{white-space:nowrap}
+.m-only{display:none}
+.nav-cta{background:var(--ink);color:#fff!important;margin-left:6px}
+.nav-cta:hover{background:var(--teal)!important;color:#fff!important}
+.logo-mark{box-shadow:0 4px 10px rgba(242,97,122,.3)}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);padding-bottom:34px;
+  background:
+    radial-gradient(520px 340px at 88% 8%,rgba(242,97,122,.16),transparent 70%),
+    radial-gradient(560px 380px at 6% 0%,rgba(14,147,132,.16),transparent 70%),
+    radial-gradient(480px 300px at 55% 110%,rgba(245,165,36,.16),transparent 70%),
+    linear-gradient(180deg,#FFF7EC,var(--bg))}
+.hero .intro{display:block;padding:56px 24px 30px}
+.hero .intro h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.02em;max-width:780px;margin-top:18px}
+.hero .intro h1 em{background:linear-gradient(120deg,var(--teal),#17B5A3 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .intro p{font-size:18px;max-width:600px;margin-top:14px}
+.hero .region-badge{background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.hero-cta{margin-top:26px}
+.cta{padding:14px 24px;font-size:16px}
+.cta-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(14,147,132,.32)}
+.hero .intro p.slogan{font-family:var(--font-head);font-weight:700;font-size:clamp(19px,2.4vw,24px);color:var(--ink);margin-top:20px;padding-left:14px;border-left:4px solid var(--coral);max-width:none}
+.hero-note{font-size:13.5px;color:var(--muted);margin-top:14px;font-weight:500}
+
+.reassure{padding-top:0;gap:14px}
+.reassure div{border:1px solid var(--border);box-shadow:var(--shadow);padding:18px;transition:transform .18s, box-shadow .18s;background:rgba(255,255,255,.9)}
+.reassure div:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(38,34,30,.09),0 18px 40px rgba(38,34,30,.07)}
+.reassure .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;margin-bottom:12px;background:var(--teal-soft)}
+.reassure div:nth-child(2) .ico{background:var(--violet-soft)}
+.reassure div:nth-child(3) .ico{background:var(--coral-soft)}
+.reassure div:nth-child(4) .ico{background:var(--sun-soft)}
+.reassure b{font-size:16.5px;margin-bottom:4px}
+
+.explorer{margin-top:34px}
+.chip{box-shadow:0 1px 2px rgba(38,34,30,.04)}
+.chip.active{box-shadow:0 4px 10px rgba(14,147,132,.25)}
+.clinic-card:hover,.edu-card:hover,.test-card:hover,.step:hover{transform:translateY(-2px)}
+.edu-card,.test-card,.step{transition:transform .18s,border-color .18s}
+.btn{transition:.15s}
+.btn-teal:hover{background:var(--teal-deep)}
+
+.section{padding-top:76px}
+.section-head h2{letter-spacing:-.015em;font-size:clamp(26px,3.4vw,38px)}
+.section-head p{font-size:17px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--coral)}
+/* full-bleed tinted bands without extra wrappers */
+.section.band{margin-top:76px;padding-top:64px;padding-bottom:68px;background:var(--band,#F3FAF8);box-shadow:0 0 0 100vmax var(--band,#F3FAF8);clip-path:inset(0 -100vmax)}
+.section.band.violet{--band:#F6F3FE}
+.section.band + .section.band{margin-top:0}
+
+.edu-card summary::after{content:"+";font-size:20px;font-weight:500;color:var(--muted);margin-left:10px;transition:transform .2s}
+.edu-card[open] summary::after{transform:rotate(45deg)}
+.edu-card[open]{border-color:var(--teal)}
+
+#daysRange{-webkit-appearance:none;appearance:none;background:transparent;height:32px}
+#daysRange::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--coral) 0%,var(--sun) 35%,var(--teal) 75%)}
+#daysRange::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--coral) 0%,var(--sun) 35%,var(--teal) 75%)}
+#daysRange::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 3px 8px rgba(38,34,30,.25);margin-top:-9px;cursor:grab}
+#daysRange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 3px 8px rgba(38,34,30,.25);cursor:grab}
+.days-readout{font-size:32px;letter-spacing:-.01em}
+.step::before{background:linear-gradient(135deg,var(--teal),#17B5A3);box-shadow:0 4px 10px rgba(14,147,132,.3)}
+
+.closing{max-width:1200px;margin:76px auto 0;padding:0 24px}
+.closing-box{border-radius:22px;padding:44px 32px;text-align:center;color:#fff;background:radial-gradient(500px 260px at 85% 0%,rgba(242,97,122,.55),transparent 70%),linear-gradient(135deg,var(--teal-deep),var(--teal))}
+.closing-box h2{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+.closing-box p{opacity:.92;max-width:520px;margin:10px auto 22px;font-size:17px}
+.closing-box .cta{background:#fff;color:var(--teal-deep)}
+.closing-box .cta:hover{transform:translateY(-1px)}
+footer{background:var(--ink);color:#CFC6BA;border-top:0;margin-top:56px;padding:36px 24px}
+footer b{color:#fff}
+
 @media (max-width:900px){
+  .reassure{grid-template-columns:repeat(2,1fr)}
+  .when-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .positive-box{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
   #map{min-height:420px}
   .clinic-list{max-height:none}
   .view-toggle{margin-left:0}
   .wc-row{grid-template-columns:110px 1fr}
+  .sx-row{grid-template-columns:130px 1fr;gap:6px 12px}
+  .sx-label{grid-column:2}
+  .sx-axis{padding:0 0 0 142px}
   .wc-axis{padding-left:124px}
 }
 @media (max-width:640px){
@@ -189,7 +354,20 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
   .nav-links::-webkit-scrollbar{display:none}
   .nav-links a{white-space:nowrap;padding:7px 12px}
   .intro{padding:26px 16px 12px}
-  .explorer,.section,.disclaimer{padding-left:16px;padding-right:16px}
+  .explorer,.section,.disclaimer,.reassure,.closing{padding-left:16px;padding-right:16px}
+  .hero .intro{padding:34px 16px 22px}
+  .hero .intro p{font-size:16.5px}
+  .nav-cta{display:none}
+  .m-only{display:block}
+  .section{padding-top:56px}
+  .section.band{margin-top:56px;padding-top:48px;padding-bottom:52px}
+  .closing-box{padding:34px 20px}
+  .steps{grid-template-columns:1fr}
+  .cta{flex:1 1 auto;justify-content:center}
+  .panel{padding:18px}
+  .t-row{flex-wrap:wrap}
+  .t-row .t-name{min-width:0}
+  .t-row .t-status{margin-left:36px;width:100%;text-align:left}
   /* filter chips: one horizontally-scrollable row instead of a tall wrap */
   .toolbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
   .toolbar::-webkit-scrollbar{display:none}
@@ -210,21 +388,39 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
   <nav class="nav">
     <a class="logo" href="#"><span class="logo-mark">+</span>easy sexual health</a>
     <div class="nav-links">
-      <a href="#find">Find a clinic</a>
+      <a class="m-only" href="#find">Find a clinic</a>
       <a href="#compare-anchor">Compare</a>
+      <a href="#when">When to test</a>
+      <a href="#expect">What to expect</a>
       <a href="#learn">Learn</a>
       <a href="#tests">Test types</a>
+      <a class="nav-cta" href="#find">Find a clinic</a>
     </div>
   </nav>
 </header>
 
+<div class="hero">
 <section class="intro">
   <div>
+    <span class="region-badge"><span class="dot"></span>Now mapping: Bali, Indonesia</span>
     <h1>Getting tested should be <em>easy</em>, not awkward.</h1>
     <p>Find nearby clinics for STI &amp; STD testing, compare tests, turnaround times and prices, and learn what each test actually checks for — judgment-free.</p>
+    <p class="slogan">Ecstasy is on the other side of safety.</p>
+    <div class="hero-cta">
+      <a class="cta cta-primary" href="#find">Find a clinic near you →</a>
+      <a class="cta cta-secondary" href="#when">Not sure when to test?</a>
+    </div>
+    <p class="hero-note">🔒 No sign-up, no account — your searches and reviews stay on your device.</p>
   </div>
-  <span class="region-badge"><span class="dot"></span>Now mapping: Bali, Indonesia</span>
 </section>
+
+<div class="reassure" aria-label="Why testing is worth it">
+  <div><span class="ico">🤝</span><b>Testing is routine</b>Clinics do this all day, every day. Nobody is judging — you're just looking after yourself.</div>
+  <div><span class="ico">🫥</span><b>Most STIs have no symptoms</b>Feeling fine isn't the same as being clear. A test is the only way to know.</div>
+  <div><span class="ico">💊</span><b>Most are curable</b>Chlamydia, gonorrhea, syphilis and trich are cured with antibiotics. The rest are very manageable.</div>
+  <div><span class="ico">⚡</span><b>It's quicker than you think</b>A rapid HIV or syphilis test gives an answer in about 20 minutes.</div>
+</div>
+</div>
 
 <main class="explorer" id="find">
   <div class="toolbar" role="group" aria-label="Filters">
@@ -239,8 +435,12 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
     <button class="chip" data-group="method" data-val="PCR">PCR / NAAT</button>
     <button class="chip" data-group="method" data-val="Rapid">Rapid</button>
     <span class="sep"></span>
+    <button class="chip" data-group="svc" data-val="PEP">PEP</button>
+    <button class="chip" data-group="svc" data-val="PrEP">PrEP</button>
+    <span class="sep"></span>
     <select id="sortSel" aria-label="Sort clinics">
       <option value="name">Sort: A–Z</option>
+      <option value="near">Sort: Nearest to me</option>
       <option value="price">Sort: Price (low → high)</option>
       <option value="time">Sort: Fastest results</option>
       <option value="rating">Sort: Rating</option>
@@ -266,13 +466,81 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
       <table class="compare" id="compareTable"></table>
       <div class="compare-legend">
         <span><span class="lg-dot" style="background:var(--teal)"></span>Test available</span>
-        <span><span class="lg-dot" style="background:#E4DACC"></span>Not offered / unknown</span>
-        <span><span class="lg-dot" style="background:var(--coral)"></span>Price for full STI panel</span>
+        <span><span class="lg-dot" style="background:#E4DACC"></span>Not available there</span>
+        <span><span class="lg-dot" style="background:var(--sun-soft);border:1.5px solid var(--sun)"></span>? Not published — ask the clinic</span>
+        <span><span class="lg-dot" style="background:var(--coral)"></span>Visitor price for a typical screen (bundles differ — see each card)</span>
         <span><span class="lg-dot" style="background:var(--violet)"></span>Typical time to results</span>
       </div>
     </div>
   </div>
 </main>
+
+<section class="section band" id="when">
+  <div class="section-head">
+    <div class="eyebrow">Take the guesswork out</div>
+    <h2>When should I get tested?</h2>
+    <p>Tests need a little time after sex before they can pick an infection up. Move the slider to see what a test can tell you today — and when to come back for a final all-clear.</p>
+  </div>
+  <div class="when-grid">
+    <div class="panel">
+      <h3><label for="daysRange">How long since the sex you're wondering about?</label></h3>
+      <div class="days-readout" id="daysReadout" aria-live="polite"></div>
+      <input type="range" id="daysRange" min="0" max="90" step="1" value="14">
+      <div class="range-axis"><span>Today</span><span>1 month</span><span>2 months</span><span>3 months+</span></div>
+      <div class="pep" id="pepBox"><b>Under 72 hours? Act today.</b> If you may have been exposed to HIV, emergency medication called PEP can prevent infection — but it must be started within 72 hours, and sooner is better. Go to a hospital or clinic now and ask for PEP. <span id="pepClinics"></span></div>
+      <div class="t-rows" id="timingRows"></div>
+      <div class="t-summary" id="timingSummary" aria-live="polite"></div>
+      <div class="t-actions">
+        <a class="btn btn-teal" href="#find">Find a clinic →</a>
+        <button class="btn btn-ghost" id="retestIcs" type="button">📅 Add retest reminder to my calendar</button>
+      </div>
+      <p class="t-fine">The reminder is a calendar file saved to your device, discreetly titled “Health check-in”. Nothing is sent anywhere. Timings are typical guidance (CDC / WHO) — if you have symptoms, don't wait for a window period: see a clinician now.</p>
+    </div>
+    <div class="panel">
+      <h3>How often is “enough”?</h3>
+      <ul class="often">
+        <li class="now"><span class="when">Now</span><span>You have symptoms, a partner tested positive, or a condom broke with someone whose status you don't know.</span></li>
+        <li><span class="when">New partner</span><span>Both get tested before you stop using condoms. It's a normal, caring thing to suggest.</span></li>
+        <li><span class="when">Every 3–6 months</span><span>If you have new or multiple partners — common when travelling.</span></li>
+        <li><span class="when">Once a year</span><span>A sensible baseline for anyone sexually active, even in a long-term relationship.</span></li>
+      </ul>
+      <div class="t-actions">
+        <button class="btn btn-ghost" id="routineIcs" type="button">📅 Remind me to check in again in 3 months</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="expect">
+  <div class="section-head">
+    <div class="eyebrow">No surprises</div>
+    <h2>What actually happens at a test</h2>
+    <p>The hardest part is walking in. After that it's short, private and mostly painless — here's the whole visit.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><h3>Walk in or message ahead</h3><p>Most clinics and labs here take walk-ins. Say “I'd like an STI screen” — that's all you need to say.</p><span class="mins">2 min</span></div>
+    <div class="step"><h3>A short, private chat</h3><p>You may be asked about symptoms and timing so they pick the right tests. Honest answers get you better care; staff have heard it all.</p><span class="mins">5 min</span></div>
+    <div class="step"><h3>Quick samples</h3><p>Usually a urine sample and a small blood draw or finger-prick. Sometimes a swab, which you can often do yourself.</p><span class="mins">10 min</span></div>
+    <div class="step"><h3>Results, privately</h3><p>Rapid tests are ready while you wait; lab results usually arrive by message or email in 1–3 days.</p><span class="mins">20 min – 3 days</span></div>
+  </div>
+  <div class="positive-box">
+    <div class="panel">
+      <h3>If something comes back positive</h3>
+      <p>It's a health result, not a verdict on you. The usual next steps:</p>
+      <ul>
+        <li>Most bacterial infections are cured with one short course of antibiotics.</li>
+        <li>HIV, herpes and hepatitis B are managed with medication — people live full, normal lives.</li>
+        <li>The clinic will tell you when it's safe to have sex again and whether to retest.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Telling a partner</h3>
+      <p>Letting recent partners know means they can get treated too — and stops it coming back to you. Keep it simple:</p>
+      <p style="background:#FBF6EE;border-radius:10px;padding:10px 12px;font-style:italic">“Hey — I got a routine check and tested positive for chlamydia. It's easily treated, but you should get tested too.”</p>
+      <p>Not ready to say it yourself? Ask the clinic — many can help notify partners for you.</p>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="learn">
   <div class="section-head">
@@ -281,9 +549,19 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
     <p>Most STIs are treatable and many are completely curable — the main thing is knowing. Tap any card to expand.</p>
   </div>
   <div class="edu-grid" id="eduGrid"></div>
+
+  <div class="window-chart" id="symptoms" aria-label="When symptoms typically appear after exposure">
+    <h3 style="font-size:18px">🗓 When symptoms show up — if they show up at all</h3>
+    <p style="font-size:13.5px;color:var(--muted);margin:4px 0 16px">Typical time from exposure to first symptoms. The bar is the usual range; the dot is the most common timing.</p>
+    <div id="symptomRows"></div>
+    <div class="sx-axis"><span>Day 0</span><span>1 month</span><span>2 months</span><span>3 months</span><span>4 months+</span></div>
+    <div class="sx-key"><span><span class="lg-dot" style="background:var(--coral)"></span>Usual range</span><span><span class="lg-dot" style="background:#fff;border:3px solid #B4233F"></span>Most common</span><span>Faded end = can take longer</span></div>
+    <div class="sx-warn"><b>No symptoms doesn't mean no infection.</b> Most chlamydia, a lot of gonorrhea and nearly all HPV never cause symptoms — so passing these dates without noticing anything isn't an all-clear. A test is the only way to know. <a href="#when">Check when to test →</a></div>
+    <p class="wc-note">Ranges are typical guidance (CDC / WHO) and vary from person to person. If you do have symptoms, don't wait — see a clinician now.</p>
+  </div>
 </section>
 
-<section class="section" id="tests">
+<section class="section band violet" id="tests">
   <div class="section-head">
     <div class="eyebrow">Decode the lab menu</div>
     <h2>Test types, explained</h2>
@@ -325,13 +603,22 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
   </div>
 </section>
 
+<div class="closing">
+  <div class="closing-box">
+    <h2>Twenty minutes for peace of mind.</h2>
+    <p>Knowing is always better than wondering. Pick a clinic, walk in, done.</p>
+    <a class="cta" href="#find">Find a clinic near you →</a>
+  </div>
+</div>
+
 <div class="disclaimer">
   <div class="disclaimer-box">
-    <b>⚠️ Sample data while we build.</b> Clinic test menus, prices and turnaround times shown here are indicative drafts being verified clinic-by-clinic — always confirm directly with the clinic before visiting. This site is educational and doesn't replace medical advice. If you have symptoms or a known exposure, see a clinician promptly.
+    <b>ℹ️ About this information.</b> Clinic details were gathered in December 2026 from each clinic's own published pages where possible; every listing links to its source and is marked if it's only partly confirmed. Prices and test menus change, and visitors are often charged more than residents — always confirm with the clinic before you go. This site is educational and doesn't replace medical advice. If you have symptoms or a known exposure, see a clinician promptly.
   </div>
 </div>
 
 <footer>
+  <p style="font-family:var(--font-head);font-weight:700;font-size:18px;color:#fff;margin-bottom:10px">Ecstasy is on the other side of safety.</p>
   <b style="font-family:var(--font-head)">easy sexual health</b> · starting in Bali, Indonesia · more regions soon<br>
   Made with care. Your searches and reviews stay on your device.
 </footer>
@@ -357,49 +644,107 @@ footer{margin-top:36px;border-top:1px solid var(--border);padding:28px 24px;text
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 /* ============ DATA ============ */
-/* Coordinates geocoded from OpenStreetMap. Test menus/prices/turnaround = indicative drafts pending verification. */
+/* Researched 22 Dec 2026 from each provider's own published pages unless the entry says otherwise.
+   tests: true = published by the provider · false = stated as not available · null = not published (call to confirm)
+   status: "verified" = provider's own current pages · "partial" = second-hand or undated source · "unconfirmed" = nothing published on STI testing
+   panelPriceIDR = price a visitor would pay for the bundle described in priceNote (null = not published). */
 const CLINICS = [
   {id:"bimc", name:"BIMC Hospital Kuta", area:"Kuta", lat:-8.7215089, lon:115.1844306,
-   desc:"International-standard hospital popular with travellers; 24/7, English-speaking.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
-   methods:["PCR","Rapid","Antibody","Antigen"], panelPriceIDR:2500000, resultHours:48,
-   priceNote:"Full panel est. Rp 2.0–3.0M", timeNote:"Rapid same-day; PCR 1–2 days"},
-  {id:"siloam", name:"Siloam Hospital Denpasar", area:"Kuta", lat:-8.7151795, lon:115.1849463,
-   desc:"Large private hospital group with on-site laboratory; walk-in lab services.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
-   methods:["PCR","Antibody","Antigen"], panelPriceIDR:2200000, resultHours:48,
-   priceNote:"Full panel est. Rp 1.8–2.6M", timeNote:"Most results 1–2 days"},
+   desc:"International hospital with a named STD Screening package that includes a doctor consultation. Confidential; ID required.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:null, hepatitis:true},
+   methods:["Antibody"], panelPriceIDR:1999000, resultHours:null,
+   priceNote:"STD Screening package Rp 2.0M incl. consult", timeNote:"Result time not published",
+   services:["Hep A/B vaccine","Home / villa visits"],
+   hours:"Hospital 24/7 · check-up unit daily 08:00–18:00", phone:"+62 361 761 263", wa:"6281139608500",
+   site:"https://bimcbali.com", source:"https://www.bimcbali.com/packages/std-screening", status:"verified",
+   note:"Urine test for chlamydia & gonorrhea, blood for the rest. Herpes test not listed. By appointment."},
+  {id:"siloam", name:"Siloam Hospitals Bali", area:"Kuta", lat:-8.7151795, lon:115.1849463,
+   desc:"Large private hospital on Sunset Road. No STI panel in its online catalogue — HIV and syphilis appear only inside premarital screening packages.",
+   tests:{hiv:true, chlamydia:null, gonorrhea:null, syphilis:true, herpes:true, hepatitis:true},
+   methods:["Antibody"], panelPriceIDR:3500000, resultHours:null,
+   priceNote:"Premarital screen Rp 3.5M (HIV, syphilis, hep B/C + check-up)", timeNote:"Result time not published",
+   services:["HPV vaccine","Hep A/B vaccine"],
+   hours:"Emergency 24/7 · check-up check-in 08:00–10:00", phone:"+62 361 779900", wa:"6285117107799",
+   site:"https://www.siloamhospitals.com/en/rumah-sakit/siloam-hospitals-denpasar", source:"https://www.siloamhospitals.com/en/mcu/paket/skrining-pranikah-basic-pria-1008", status:"verified",
+   note:"Single tests online: hep B from Rp 177k, hep C from Rp 250k, herpes IgG from Rp 524k. Online prices are for Indonesian ID holders — visitors may pay more. No urine/swab PCR for chlamydia or gonorrhea listed."},
   {id:"kasihibu", name:"Kasih Ibu Hospital", area:"Denpasar", lat:-8.6777121, lon:115.2051919,
-   desc:"Established local private hospital in central Denpasar; lab open daily.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
-   methods:["PCR","Rapid","Antibody"], panelPriceIDR:1800000, resultHours:72,
-   priceNote:"Full panel est. Rp 1.5–2.1M", timeNote:"Rapid same-day; lab 2–3 days"},
-  {id:"prodia", name:"Prodia Lab Sanur", area:"Sanur", lat:-8.681894, lon:115.253674,
-   desc:"Indonesia's largest lab chain — test-only (no consult), often the cheapest per test.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
-   methods:["PCR","Antibody","Antigen"], panelPriceIDR:1500000, resultHours:36,
-   priceNote:"Full panel est. Rp 1.2–1.8M", timeNote:"Many results next morning"},
+   desc:"24-hour private hospital with skin & venereal-disease specialists. Publishes no STI panel or prices — ask what they can run before you go.",
+   tests:{hiv:null, chlamydia:null, gonorrhea:true, syphilis:null, herpes:null, hepatitis:true},
+   methods:["Microscopy"], panelPriceIDR:null, resultHours:null,
+   priceNote:"No STI prices published", timeNote:"Result time not published",
+   services:["Home lab collection","STI specialists"],
+   hours:"Open 24 hours", phone:"+62 361 300 3030", wa:"628113983030",
+   site:"https://kih.co.id/", source:"https://kih.co.id/facilities/laboratory", status:"partial",
+   note:"Lab page lists hepatitis B/C screening, HPV DNA, and microscopy for gonorrhea and trichomonas only."},
+  {id:"prodia", name:"Prodia Health Care Renon", area:"Denpasar", lat:-8.6715659, lon:115.2141693,
+   desc:"Branch of Indonesia's largest lab chain — blood tests without a consultation. (There is no Prodia branch in Sanur; this is the nearest.)",
+   tests:{hiv:true, chlamydia:null, gonorrhea:null, syphilis:true, herpes:null, hepatitis:true},
+   methods:["Antibody"], panelPriceIDR:1852000, resultHours:null,
+   priceNote:"HIV + syphilis + hep B ≈ Rp 1.85M", timeNote:"Result time not published",
+   services:["HPV vaccine","Hep B vaccine"],
+   hours:"Opens 06:00 · closing time varies by source", phone:"1500 830", wa:"628551500830",
+   site:"https://prodia.co.id/", source:"https://www.alodokter.com/cari-rumah-sakit/laboratorium-klinik-prodia-denpasar", status:"partial",
+   note:"Prices are from a third-party listing with no date: HIV Rp 875k, syphilis screen Rp 671k, hep B Rp 306k. Phone and WhatsApp are the national call centre."},
   {id:"hydro", name:"Hydro Medical Canggu", area:"Canggu", lat:-8.6436268, lon:115.1421864,
-   desc:"Traveller-focused clinic on Batu Bolong; discreet STI screening, home visits available.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
-   methods:["PCR","Rapid"], panelPriceIDR:1900000, resultHours:24,
-   priceNote:"Full panel est. Rp 1.6–2.2M", timeNote:"Rapid 20 min; PCR ~24h"},
-  {id:"kerti", name:"Yayasan Kerti Praja", area:"Denpasar", lat:-8.7063431, lon:115.2198481,
-   desc:"Non-profit sexual-health foundation; low-cost & free HIV/syphilis testing and counselling.",
-   tests:{hiv:true, chlamydia:false, gonorrhea:false, syphilis:true, herpes:false, hepatitis:true},
-   methods:["Rapid","Antibody"], panelPriceIDR:300000, resultHours:2,
-   priceNote:"Free–Rp 300k (subsidised)", timeNote:"Rapid results same visit"},
-  {id:"ubudcare", name:"Ubud Care Clinic", area:"Ubud", lat:-8.5239427, lon:115.2693568,
-   desc:"24-hour clinic serving the Ubud area; English-speaking doctors, lab send-out for PCR.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
-   methods:["PCR","Rapid","Antibody"], panelPriceIDR:2100000, resultHours:60,
-   priceNote:"Full panel est. Rp 1.8–2.4M", timeNote:"Rapid same-day; PCR 2–3 days"},
-  {id:"balipeduli", name:"Bali Peduli Clinic", area:"Seminyak", lat:-8.6912, lon:115.1682, approx:true,
-   desc:"Community NGO clinic specialising in HIV & STI testing; friendly, LGBTQ+ welcoming, low cost.",
-   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:false, hepatitis:true},
-   methods:["PCR","Rapid","Antibody"], panelPriceIDR:900000, resultHours:24,
-   priceNote:"Est. Rp 0.5–1.2M (sliding)", timeNote:"Rapid same visit; PCR ~1 day"}
+   desc:"24/7 traveller-focused clinic on Batu Bolong with tiered STD packages that include a consultation, up to a full PCR panel.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:4888000, resultHours:48,
+   priceNote:"Full PCR panel Rp 4.9M visitors · Rp 2.9M KITAS", timeNote:"Results in 24–48 hours",
+   services:["Home / villa visits","HPV & hep B vaccines"],
+   hours:"Open 24/7",
+   site:"https://www.hydromedicalbali.com/", source:"https://www.hydromedicalbali.com/std-test-bali/", status:"partial",
+   note:"Cheaper tiers: rapid HIV only from Rp 0.8M (KITAS) / 1.04M; HIV + syphilis + herpes + hep B Rp 1.6M / 2.1M. Hepatitis B only, no hep C. Clinic's site was down when checked, so these come from search-engine copies of its page — confirm prices."},
+  {id:"kerti", name:"WM Medika Clinic (Yayasan Kerti Praja)", area:"Denpasar", lat:-8.7063431, lon:115.2198481,
+   desc:"Non-profit sexual-health clinic running since 1995. Testing, treatment and counselling “without stigma or discrimination”.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:null, resultHours:1,
+   priceNote:"HIV test free for Indonesians · visitor price not stated", timeNote:"HIV rapid ~30 min; others not stated",
+   services:["PEP","PrEP","HIV treatment","HPV vaccine","Counselling"],
+   hours:"Mon 08:30–22:00 · Tue–Fri 08:30–19:00 · Sat 08:30–12:00", phone:"+62 361 728 916",
+   site:"https://kertipraja.org/", source:"https://wm.situsimpian.com/pricelist", status:"verified",
+   note:"Listed prices: HIV antibody Rp 135k, HIV combo Rp 290k, hep B Rp 239k, hep C Rp 199k, plus Rp 100k first-visit admin. Syphilis, chlamydia and gonorrhea prices aren't listed. Book by phone 30 minutes ahead."},
+  {id:"balipeduli", name:"Bali Peduli Clinic — Denpasar", area:"Denpasar", lat:-8.7000722, lon:115.1861589,
+   desc:"Community NGO clinic for HIV & STI testing, treatment and counselling. Confidential; free for Indonesians, published contribution fees for visitors.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Rapid","Antibody"], panelPriceIDR:2015000, resultHours:1,
+   priceNote:"≈ Rp 2.0M visitors for HIV, syphilis, chlamydia/gonorrhea PCR, hep B/C · free for Indonesians", timeNote:"Most results within an hour; PCR not stated",
+   services:["HIV treatment","Counselling","Free for Indonesians"],
+   hours:"Mon–Fri 09:00–20:00 · Sat 09:00–14:00", phone:"+62 361 845 6543", wa:"6281238895287",
+   site:"https://www.balipeduli.org/", source:"https://www.balipeduli.org/news/new-clinic-fees-non-indonesians/", status:"verified",
+   note:"Visitor fees from 1 Feb 2026: rapid HIV Rp 200k, syphilis Rp 225k, chlamydia + gonorrhea PCR Rp 1.1M, hep B or C Rp 150k each, plus Rp 40k admin and Rp 150k consult. Herpes blood test Rp 0.6–1.3M extra. Arrive at least an hour before closing."},
+  {id:"anggrek", name:"Klinik Anggrek — Bali Peduli Ubud", area:"Ubud", lat:-8.5075, lon:115.2440, approx:true,
+   desc:"Bali Peduli's Ubud clinic, inside the Ubud II community health centre in Sayan. Same service as Denpasar but without PCR tests.",
+   tests:{hiv:true, chlamydia:false, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["Rapid","Antibody","Microscopy"], panelPriceIDR:915000, resultHours:1,
+   priceNote:"≈ Rp 0.9M visitors for HIV, syphilis, hep B/C · free for Indonesians", timeNote:"Most results within an hour",
+   services:["HIV treatment","Counselling","Free for Indonesians"],
+   hours:"Mon–Thu & Sat 08:00–14:00 · Fri 08:00–13:00 · also Tue & Thu 16:00–20:00", phone:"+62 813 3951 4136",
+   site:"https://www.balipeduli.org/", source:"https://www.balipeduli.org/contact-us/find-clinic-get-tested/", status:"verified",
+   note:"Chlamydia and gonorrhea PCR are only done at the Denpasar clinic; gonorrhea here is by swab and microscopy."},
+  {id:"balimedika", name:"Bali Medika Clinic", area:"Kuta", lat:-8.7245638, lon:115.1774024,
+   desc:"Independent sexual-health clinic near Kuta and Seminyak; describes itself as the clinic of choice for the LGBTQI+ community. English-speaking, same-day results.",
+   tests:{hiv:true, chlamydia:true, gonorrhea:true, syphilis:true, herpes:true, hepatitis:true},
+   methods:["PCR","Antibody","Antigen"], panelPriceIDR:1575000, resultHours:8,
+   priceNote:"≈ Rp 1.6M for HIV, syphilis, chlamydia/gonorrhea PCR, hep B/C incl. consult", timeNote:"Same-day results",
+   services:["PEP","PrEP","HIV treatment","HPV vaccine","Counselling"],
+   hours:"Mon–Sat 09:00–18:00", phone:"+62 361 475 2262", wa:"6281238917654",
+   site:"https://en.balimedika.com/", source:"https://balimedika.com/layanan-di-bali-medika/", status:"verified",
+   note:"June 2025 price list: 4th-gen HIV Rp 100k, chlamydia + gonorrhea PCR Rp 1.0M, syphilis Rp 150k, hep B or C Rp 100k each, consult Rp 100k, admin Rp 25k. Herpes from Rp 1.5M; 6-pathogen PCR incl. trichomonas Rp 2.0M. Message 30 minutes ahead."},
+  {id:"ubudcare", name:"UbudCare Clinic", area:"Ubud", lat:-8.5239427, lon:115.2693568,
+   desc:"24-hour GP clinic with a general lab and villa call-outs. Its website says nothing about STI tests — message first to ask what they offer.",
+   tests:{hiv:null, chlamydia:null, gonorrhea:null, syphilis:null, herpes:null, hepatitis:null},
+   methods:[], panelPriceIDR:null, resultHours:null,
+   priceNote:"No STI prices published", timeNote:"Result time not published",
+   services:["Home / villa visits","HPV & hep B vaccines"],
+   hours:"Open 24 hours, every day", phone:"+62 811 3977 911", wa:"628113977911",
+   site:"https://www.ubudcare.com/", source:"https://ubudcare.com/service/laboratory_ubud", status:"unconfirmed",
+   note:"Walk-ins welcome."}
 ];
+const STATUS = {
+  verified:{label:"✓ Checked Dec 2026", cls:"ok", tip:"Taken from the clinic's own published pages"},
+  partial:{label:"◐ Partly confirmed", cls:"mid", tip:"Some details come from second-hand or undated sources"},
+  unconfirmed:{label:"? Call to confirm", cls:"unk", tip:"The clinic publishes nothing on STI testing"}
+};
 
 const TEST_LABELS = {hiv:"HIV", chlamydia:"Chlamydia", gonorrhea:"Gonorrhea", syphilis:"Syphilis", herpes:"Herpes", hepatitis:"Hep B/C"};
 
@@ -446,18 +791,36 @@ const EDU = [
   treat:"Single-dose antibiotic cures it."}
 ];
 
+/* Days from exposure to first symptoms: from–to = usual range, typ = most common. Chart axis is capped at 120 days. */
+const SYMPTOMS = [
+ {name:"Gonorrhea", from:2, to:14, typ:4, label:"2–14 days", silent:"Often silent, especially in women"},
+ {name:"Herpes", from:2, to:12, typ:4, label:"2–12 days", silent:"Many people get mild or no symptoms"},
+ {name:"Chlamydia", from:7, to:21, typ:14, label:"1–3 weeks", silent:"Most people never notice any"},
+ {name:"Trichomoniasis", from:5, to:28, typ:10, label:"5–28 days", silent:"About 7 in 10 have none"},
+ {name:"HIV (early illness)", from:14, to:28, typ:21, label:"2–4 weeks", silent:"Flu-like; not everyone gets it"},
+ {name:"Syphilis (first sore)", from:10, to:90, typ:21, label:"10–90 days, usually ~3 weeks", silent:"Painless, so easy to miss"},
+ {name:"Hepatitis B", from:60, to:150, typ:90, label:"2–5 months", silent:"Many adults have none"},
+ {name:"HPV (genital warts)", from:21, to:240, typ:75, label:"3 weeks to 8 months", silent:"Usually no symptoms at all"}
+];
+
 const WINDOWS = [
- {name:"HIV (4th-gen combo)", days:45, label:"18–45 days"},
- {name:"HIV (RNA/PCR)", days:14, label:"10–14 days"},
- {name:"Chlamydia (NAAT)", days:14, label:"~2 weeks"},
- {name:"Gonorrhea (NAAT)", days:14, label:"~2 weeks"},
- {name:"Syphilis (blood)", days:42, label:"3–6 weeks"},
- {name:"Hepatitis B", days:60, label:"~9 weeks"},
- {name:"Herpes (IgG blood)", days:90, label:"12–16 weeks"}
+ /* early = first day a test may detect; days = when a negative is considered reliable */
+ {name:"HIV (4th-gen combo)", early:18, days:45, label:"18–45 days", routine:true},
+ {name:"HIV (RNA/PCR)", early:10, days:14, label:"10–14 days", routine:false},
+ {name:"Chlamydia (NAAT)", early:7, days:14, label:"~2 weeks", routine:true},
+ {name:"Gonorrhea (NAAT)", early:7, days:14, label:"~2 weeks", routine:true},
+ {name:"Syphilis (blood)", early:21, days:42, label:"3–6 weeks", routine:true},
+ {name:"Hepatitis B", early:28, days:60, label:"~9 weeks", routine:true},
+ {name:"Herpes (IgG blood)", early:42, days:90, label:"12–16 weeks", routine:false}
 ];
 
 /* ============ STATE ============ */
-let activeTest="all", activeMethods=new Set(), sortBy="name", selectedId=null;
+let activeTest="all", activeMethods=new Set(), activeSvcs=new Set(), sortBy="name", selectedId=null, userPos=null, geoMsg="";
+function distKm(c){
+  const R=6371, rad=x=>x*Math.PI/180, dLat=rad(c.lat-userPos.lat), dLon=rad(c.lon-userPos.lon);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(userPos.lat))*Math.cos(rad(c.lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
 const markers={};
 
 /* ============ REVIEWS (localStorage) ============ */
@@ -472,9 +835,12 @@ function ratingFor(id){
 
 /* ============ MAP ============ */
 const map=L.map('map',{scrollWheelZoom:true}).setView([-8.65,115.19],11);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', maxZoom:19
+/* Esri Light Gray Canvas: a plain, low-detail basemap (no API key). Native tiles stop at zoom 16, so deeper zooms upscale. */
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+L.tileLayer(ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+  attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxNativeZoom:16, maxZoom:18
 }).addTo(map);
+L.tileLayer(ESRI+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16, maxZoom:18}).addTo(map);
 
 function makeIcon(num,dim){
   return L.divIcon({className:'', html:`<div class="marker-pin${dim?' dim':''}"><span>${num}</span></div>`, iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26]});
@@ -482,15 +848,16 @@ function makeIcon(num,dim){
 
 /* ============ FILTER + RENDER ============ */
 function fmtIDR(n){ return "Rp " + (n/1000000).toFixed(1).replace(/\.0$/,"") + "M"; }
-function fmtHours(h){ return h<=4 ? "Same visit" : h<24 ? "Same day" : (h/24)+" day"+(h>=48?"s":""); }
+function fmtHours(h){ return h==null ? "Not published" : h<=4 ? "Same visit" : h<24 ? "Same day" : (h/24)+" day"+(h>=48?"s":""); }
 
 function filtered(){
   let list=CLINICS.filter(c=>{
-    if(activeTest!=="all" && !c.tests[activeTest]) return false;
+    if(activeTest!=="all" && c.tests[activeTest]!==true) return false;
     for(const m of activeMethods) if(!c.methods.includes(m)) return false;
+    for(const v of activeSvcs) if(!c.services.includes(v)) return false;
     return true;
   });
-  const key={price:c=>c.panelPriceIDR, time:c=>c.resultHours, rating:c=>-(ratingFor(c.id)?.avg??0), name:c=>c.name};
+  const key={price:c=>c.panelPriceIDR??Infinity, time:c=>c.resultHours??Infinity, rating:c=>-(ratingFor(c.id)?.avg??0), name:c=>c.name, near:c=>userPos?distKm(c):c.name};
   list.sort((a,b)=>{const ka=key[sortBy](a),kb=key[sortBy](b); return ka<kb?-1:ka>kb?1:0;});
   return list;
 }
@@ -498,25 +865,36 @@ function filtered(){
 function render(){
   const list=filtered();
   const el=document.getElementById('clinicList');
-  document.getElementById('resultCount').textContent=`${list.length} clinic${list.length!==1?"s":""} shown · ${CLINICS.length} mapped in Bali`;
+  document.getElementById('resultCount').textContent=`${list.length} clinic${list.length!==1?"s":""} shown · ${CLINICS.length} mapped in Bali`+(geoMsg?` · ${geoMsg}`:"");
   el.innerHTML=list.map((c,i)=>{
     const r=ratingFor(c.id);
+    const st=STATUS[c.status];
+    const have=Object.keys(c.tests).filter(t=>c.tests[t]===true), unk=Object.keys(c.tests).filter(t=>c.tests[t]===null);
     return `<article class="clinic-card ${selectedId===c.id?'selected':''}" data-id="${c.id}" tabindex="0">
       <div class="cc-top"><h3>${i+1}. ${c.name}</h3><span class="cc-area">${c.area}</span></div>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:5px">${c.desc}</p>
+      <span class="cc-status ${st.cls}" title="${st.tip}">${st.label}</span>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:6px">${c.desc}</p>
       <div class="cc-meta">
         <span>💰 <b>${c.priceNote}</b></span>
         <span>⏱ <b>${c.timeNote}</b></span>
+        <span>🕘 ${c.hours}</span>
+        ${userPos?`<span class="cc-dist">📍 ${distKm(c)<10?distKm(c).toFixed(1):Math.round(distKm(c))} km away</span>`:""}
+        ${c.approx?`<span>📌 Map pin is approximate</span>`:""}
       </div>
       <div class="cc-tests">
-        ${Object.keys(c.tests).filter(t=>c.tests[t]).map(t=>`<span class="pill">${TEST_LABELS[t]}</span>`).join("")}
+        ${have.map(t=>`<span class="pill">${TEST_LABELS[t]}</span>`).join("")}
         ${c.methods.map(m=>`<span class="pill method">${m}</span>`).join("")}
+        ${c.services.map(v=>`<span class="pill svc">${v}</span>`).join("")}
       </div>
+      ${unk.length?`<p class="cc-unk">Not published — ask the clinic: ${unk.map(t=>TEST_LABELS[t]).join(", ")}</p>`:""}
+      ${c.note?`<details class="cc-more"><summary>Prices &amp; details</summary><p>${c.note}</p></details>`:""}
       <div class="cc-actions">
-        <button class="btn btn-teal" data-act="review" data-id="${c.id}">Reviews${r?` (${r.n})`:""}</button>
-        <a class="btn btn-ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">Directions ↗</a>
-        <span class="stars-inline">${r?`★ ${r.avg.toFixed(1)} <span class="n">(${r.n})</span>`:`<span class="n">No reviews yet</span>`}</span>
+        ${c.wa?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${c.wa}">WhatsApp</a>`:""}
+        ${c.phone?`<a class="btn btn-ghost" href="tel:${c.phone.replace(/\s/g,"")}">Call</a>`:""}
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">Directions ↗</a>
+        <button class="btn btn-ghost" data-act="review" data-id="${c.id}">Reviews${r?` ★ ${r.avg.toFixed(1)} (${r.n})`:""}</button>
       </div>
+      <div class="cc-links"><a target="_blank" rel="noopener" href="${c.site}">Website ↗</a> · <a target="_blank" rel="noopener" href="${c.source}">Source for this listing ↗</a></div>
     </article>`;
   }).join("");
 
@@ -545,19 +923,21 @@ function selectClinic(id,pan=true){
 
 /* ============ COMPARE TABLE ============ */
 function renderCompare(list){
-  const maxPrice=Math.max(...CLINICS.map(c=>c.panelPriceIDR));
-  const maxTime=Math.max(...CLINICS.map(c=>c.resultHours));
+  const maxPrice=Math.max(...CLINICS.map(c=>c.panelPriceIDR||0));
+  const maxTime=Math.max(...CLINICS.map(c=>c.resultHours||0));
   const tests=Object.keys(TEST_LABELS);
+  const cell=v=>v===true?'<span class="avail yes">✓</span>':v===false?'<span class="avail no">–</span>':'<span class="avail unk">?</span>';
   const t=document.getElementById('compareTable');
-  t.innerHTML=`<thead><tr><th>Clinic</th>${tests.map(x=>`<th>${TEST_LABELS[x]}</th>`).join("")}<th>Methods</th><th>Panel price</th><th>Results in</th><th>Rating</th></tr></thead><tbody>`+
+  t.innerHTML=`<thead><tr><th>Clinic</th>${tests.map(x=>`<th>${TEST_LABELS[x]}</th>`).join("")}<th>Methods</th><th>Also offers</th><th>Typical screen</th><th>Results in</th><th>Rating</th></tr></thead><tbody>`+
     list.map(c=>{
       const r=ratingFor(c.id);
       return `<tr>
-        <td class="clinic-name">${c.name}<small>${c.area}</small></td>
-        ${tests.map(x=>`<td><span class="avail ${c.tests[x]?'yes':'no'}">${c.tests[x]?'✓':'–'}</span></td>`).join("")}
-        <td>${c.methods.map(m=>`<span class="pill method">${m}</span>`).join(" ")}</td>
-        <td class="bar-cell"><div class="bar-track"><div class="bar-fill price" style="width:${Math.round(c.panelPriceIDR/maxPrice*100)}%"></div></div><div class="bar-label">${fmtIDR(c.panelPriceIDR)} est.</div></td>
-        <td class="bar-cell"><div class="bar-track"><div class="bar-fill time" style="width:${Math.round(c.resultHours/maxTime*100)}%"></div></div><div class="bar-label">${fmtHours(c.resultHours)}</div></td>
+        <td class="clinic-name">${c.name}<small>${c.area} · ${STATUS[c.status].label}</small></td>
+        ${tests.map(x=>`<td>${cell(c.tests[x])}</td>`).join("")}
+        <td>${c.methods.map(m=>`<span class="pill method">${m}</span>`).join(" ")||'<span style="color:var(--muted)">—</span>'}</td>
+        <td style="min-width:170px">${c.services.map(v=>`<span class="pill svc">${v}</span>`).join(" ")}</td>
+        <td class="bar-cell">${c.panelPriceIDR?`<div class="bar-track"><div class="bar-fill price" style="width:${Math.round(c.panelPriceIDR/maxPrice*100)}%"></div></div><div class="bar-label">${fmtIDR(c.panelPriceIDR)}</div>`:`<div class="bar-label">Not published</div>`}</td>
+        <td class="bar-cell">${c.resultHours?`<div class="bar-track"><div class="bar-fill time" style="width:${Math.max(4,Math.round(c.resultHours/maxTime*100))}%"></div></div>`:""}<div class="bar-label">${fmtHours(c.resultHours)}</div></td>
         <td>${r?`★ ${r.avg.toFixed(1)} <span style="color:var(--muted)">(${r.n})</span>`:'<span style="color:var(--muted)">—</span>'}</td>
       </tr>`;
     }).join("")+`</tbody>`;
@@ -583,19 +963,88 @@ document.getElementById('windowRows').innerHTML=WINDOWS.map(w=>`
     <div class="wc-track"><div class="wc-fill" style="width:${Math.min(100,w.days/90*100)}%"><span>${w.label}</span></div></div>
   </div>`).join("");
 
+/* ============ WHEN TO TEST ============ */
+const daysRange=document.getElementById('daysRange');
+const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const inDays=n=>{const d=new Date(); d.setDate(d.getDate()+n); return d;};
+const plural=(n,w)=>`${n} ${w}${n!==1?'s':''}`;
+let retestIn=0;
+function renderTiming(){
+  const d=+daysRange.value;
+  document.getElementById('daysReadout').textContent = d>=90?"3 months ago or more": d===0?"Today": plural(d,'day')+" ago";
+  document.getElementById('pepBox').classList.toggle('show',d<=3);
+  document.getElementById('timingRows').innerHTML=WINDOWS.map(w=>{
+    const st = d>=w.days?'ready': d>=w.early?'partial':'wait';
+    const txt = st==='ready' ? 'Reliable now'
+      : st==='partial' ? `May show up now — retest in ${plural(w.days-d,'day')} to be sure`
+      : `Too early — test in ${plural(w.early-d,'day')} or later`;
+    return `<div class="t-row ${st}"><span class="t-ico">${st==='ready'?'✓':st==='partial'?'~':'…'}</span><span class="t-name">${w.name}</span><span class="t-status">${txt}</span></div>`;
+  }).join("");
+  retestIn=Math.max(0,...WINDOWS.filter(w=>w.routine).map(w=>w.days-d));
+  const anyNow=WINDOWS.some(w=>w.routine && d>=w.early);
+  document.getElementById('timingSummary').innerHTML = retestIn===0
+    ? `<b>Good news — a standard screen today gives you a reliable answer.</b> One visit and you'll know where you stand.`
+    : anyNow
+      ? `<b>Worth testing now.</b> Some results will already be meaningful, and it gets you into care early. For a final all-clear, retest around <b>${fmtDate(inDays(retestIn))}</b> (${plural(retestIn,'day')} from now).`
+      : `<b>It's still early for most tests</b> — but if you're worried or have symptoms, a clinician can still help today. Plan a first test in about a week and a final all-clear around <b>${fmtDate(inDays(retestIn))}</b>.`;
+  document.getElementById('retestIcs').style.display = retestIn===0?'none':'';
+}
+document.getElementById('pepClinics').textContent="Clinics here that list PEP: "+CLINICS.filter(c=>c.services.includes("PEP")).map(c=>c.name).join(", ")+" — message first to check they're open.";
+daysRange.addEventListener('input',renderTiming);
+renderTiming();
+
+function downloadReminder(daysAhead,fname){
+  const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const start=inDays(daysAhead), end=inDays(daysAhead+1);
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//easy sexual health//EN","BEGIN:VEVENT",
+    "UID:"+Date.now()+"-"+Math.random().toString(36).slice(2)+"@esh","DTSTAMP:"+stamp,
+    "DTSTART;VALUE=DATE:"+ymd(start),"DTEND;VALUE=DATE:"+ymd(end),
+    "SUMMARY:Health check-in","DESCRIPTION:Follow-up reminder you set for yourself.",
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Health check-in","TRIGGER:PT9H","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+document.getElementById('retestIcs').onclick=()=>downloadReminder(retestIn,'health-check-in.ics');
+document.getElementById('routineIcs').onclick=()=>downloadReminder(90,'health-check-in.ics');
+
+/* ============ SYMPTOM TIMELINE ============ */
+document.getElementById('symptomRows').innerHTML=SYMPTOMS.map(x=>{
+  const MAX=120, pct=d=>Math.min(100,d/MAX*100), open=x.to>MAX;
+  return `<div class="sx-row"><div class="sx-name">${x.name}<small>${x.silent}</small></div>
+    <div class="sx-track"><div class="sx-fill${open?' open':''}" style="left:${pct(x.from)}%;width:${Math.max(2,pct(x.to)-pct(x.from))}%"></div><div class="sx-dot" style="left:${pct(x.typ)}%"></div></div>
+    <div class="sx-label">${x.label}</div></div>`;
+}).join("");
+
 /* ============ EVENTS ============ */
 document.querySelector('.toolbar').addEventListener('click',e=>{
   const chip=e.target.closest('.chip'); if(!chip) return;
   if(chip.dataset.group==='test'){
     document.querySelectorAll('.chip[data-group="test"]').forEach(x=>x.classList.remove('active'));
     chip.classList.add('active'); activeTest=chip.dataset.val;
+  } else if(chip.dataset.group==='svc'){
+    chip.classList.toggle('active');
+    chip.classList.contains('active')?activeSvcs.add(chip.dataset.val):activeSvcs.delete(chip.dataset.val);
   } else {
     chip.classList.toggle('active');
     chip.classList.contains('active')?activeMethods.add(chip.dataset.val):activeMethods.delete(chip.dataset.val);
   }
   render();
 });
-document.getElementById('sortSel').addEventListener('change',e=>{sortBy=e.target.value;render();});
+document.getElementById('sortSel').addEventListener('change',e=>{
+  sortBy=e.target.value; geoMsg="";
+  if(sortBy==='near' && !userPos){
+    const fail=()=>{ sortBy='name'; e.target.value='name'; geoMsg="couldn't get your location — showing A–Z"; render(); };
+    if(!navigator.geolocation){ fail(); return; }
+    geoMsg="finding your location…"; render();
+    navigator.geolocation.getCurrentPosition(p=>{ userPos={lat:p.coords.latitude,lon:p.coords.longitude}; geoMsg=""; render(); }, fail, {timeout:10000,maximumAge:300000});
+    return;
+  }
+  render();
+});
 
 document.getElementById('clinicList').addEventListener('click',e=>{
   const btn=e.target.closest('[data-act="review"]');
